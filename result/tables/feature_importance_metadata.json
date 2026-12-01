@@ -1,0 +1,27 @@
+{
+  "versions": {
+    "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "shap": "0.54.1"
+  },
+  "random_state": 42,
+  "n_repeats": 30,
+  "background_max_rows": 100,
+  "approved_hyperparameters": {
+    "logistic_optimized": {
+      "classifier__C": 0.01,
+      "classifier__class_weight": "balanced"
+    },
+    "forest_optimized": {
+      "classifier__class_weight": "balanced",
+      "classifier__max_depth": 20,
+      "classifier__min_samples_leaf": 1,
+      "classifier__n_estimators": 200
+    }
+  },
+  "hyperparameters_sha256": "18d23b546a93d6e2aaa99315200cd592a7454601d5ec4a14db4f26010b84e37f",
+  "partitions_sha256": "fac2ea8f5e06c89d0f162883716e95ab9eac92624d8f07886eb5839f175db3f3",
+  "partition_metadata_sha256": "b98ca4757b75b93e3fb88b7d2e127521abb049ca51bdebbb01b2871539791e99"
+}

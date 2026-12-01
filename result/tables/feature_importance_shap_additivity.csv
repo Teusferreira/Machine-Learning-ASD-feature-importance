@@ -1,0 +1,11 @@
+model,fold,output_scale,max_abs_error,n_background,n_validation,n_transformed
+logistic_optimized,1,yes_log_odds,1.7763568394002505e-15,100,651,27
+forest_optimized,1,yes_probability,1.4940041981326146e-08,100,651,27
+logistic_optimized,2,yes_log_odds,1.7763568394002505e-15,100,651,27
+forest_optimized,2,yes_probability,1.8053064820833242e-08,100,651,27
+logistic_optimized,3,yes_log_odds,8.881784197001252e-16,100,651,27
+forest_optimized,3,yes_probability,1.2699397089477316e-08,100,651,27
+logistic_optimized,4,yes_log_odds,8.881784197001252e-16,100,651,27
+forest_optimized,4,yes_probability,1.0872340805434533e-08,100,651,27
+logistic_optimized,5,yes_log_odds,1.3322676295501878e-15,100,650,27
+forest_optimized,5,yes_probability,1.3574804613725178e-08,100,650,27

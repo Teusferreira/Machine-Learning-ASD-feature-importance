@@ -5,13 +5,13 @@
 ## 1. Progresso geral
 
 - Total de etapas: 18.
-- Etapas concluídas do projeto acadêmico: 8/18.
+- Etapas concluídas do projeto acadêmico: 12/18.
 - Configuração do Codex: concluída (8/8).
 - EDA: 13/13 atividades concluídas (100%).
 - Protocolo experimental: 6/6 atividades concluídas (100%).
 - Pré-processamento: 5/5 atividades concluídas (100%).
-- Progresso por quantidade de etapas: 44,4%.
-- Próxima etapa: 9 — Permutation Importance, aguardando autorização.
+- Progresso por quantidade de etapas: 66,7%.
+- Próxima etapa: 13 — Comparação dos rankings de importância, aguardando autorização.
 - Prazo de entrega: 03/12/2026.
 
 O percentual representa a quantidade de etapas concluídas, não o esforço ou o tempo necessário para finalizar o projeto.
@@ -26,11 +26,11 @@ O percentual representa a quantidade de etapas concluídas, não o esforço ou o
 - [x] 6. Treinamento dos modelos.
 - [x] 7. Otimização de hiperparâmetros.
 - [x] 8. Comparação dos modelos em validação.
-- [ ] 9. Permutation Importance.
-- [ ] 10. Coeficientes da regressão logística.
-- [ ] 11. Importância baseada em impureza.
-- [ ] 12. SHAP.
-- [ ] 13. Comparação dos rankings.
+- [x] 9. Permutation Importance.
+- [x] 10. Coeficientes da regressão logística.
+- [x] 11. Importância por redução de impureza.
+- [x] 12. SHAP.
+- [ ] 13. Comparação dos rankings de importância.
 - [ ] 14. Ablação e redução de atributos.
 - [ ] 15. Seleção e avaliação final.
 - [ ] 16. Persistência do modelo.
@@ -271,7 +271,18 @@ Status: concluídas. Resultados analisados e aprovados pelo usuário.
 - As estimativas das configurações otimizadas podem ser otimistas porque as mesmas dobras serviram à seleção e à avaliação. A EDA examinou a base completa previamente. A comparação é interna e mede a reprodução dos rótulos de triagem disponíveis. A seleção do modelo final permanece pendente.
 - A documentação das versões anteriores esclarece parcialmente a origem de `ASD_label`. O procedimento original de rotulagem, a licença da V3 e a equivalência das perguntas entre faixas etárias permanecem pendentes.
 
-A próxima etapa é a **9 — Permutation Importance**. O início depende de autorização.
+### Etapas 9 a 12 — Importância dos atributos
+
+Status: concluídas. Resultados analisados e aprovados pelo usuário.
+
+- O [notebook de importância](../notebooks/04_feature_importance.ipynb) e o módulo `src/feature_importance.py` reutilizam as cinco dobras e os hiperparâmetros da etapa anterior. Cada modelo foi ajustado uma vez no treino de cada dobra. O teste permanece reservado.
+- Foram produzidos seis rankings globais e doze rankings por faixa etária. Os rankings etários de Permutation Importance e SHAP foram obtidos com os modelos globais.
+- As dez verificações de aditividade do SHAP passaram. Foram geradas 6.508 explicações individuais e doze gráficos.
+- A9 ficou entre os cinco primeiros atributos em todos os seis rankings globais. As ordenações mostraram diferenças preliminares entre técnicas, modelos e faixas etárias. H2 e H4 ainda aguardam avaliação quantitativa.
+- As técnicas medem aspectos distintos da importância preditiva. Correlações entre atributos podem influenciar as estimativas, e a importância observada é associativa. As magnitudes de SHAP estão em escalas diferentes entre modelos. A leitura por faixa etária deve considerar o tamanho amostral e a variabilidade entre dobras. Os hiperparâmetros foram escolhidos anteriormente nas mesmas dobras, e as interpretações se restringem aos modelos e aos rótulos de triagem disponíveis.
+- As pendências de licença, origem operacional dos rótulos e equivalência das perguntas entre faixas etárias continuam registradas.
+
+A próxima etapa é a **13 — Comparação dos rankings de importância**. O início depende de autorização.
 
 ## 9. Regras de atualização
 
