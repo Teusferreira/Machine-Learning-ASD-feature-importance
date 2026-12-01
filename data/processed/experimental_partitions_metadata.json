@@ -1,0 +1,45 @@
+{
+  "record_id_rule": "Índice de base zero na ordem de consolidação dos arquivos.",
+  "sources": [
+    {
+      "file": "Child_ASD_Combined.csv",
+      "sha256": "46b24a7754b629f98bbc6e4051f7cf75bc07a2218126adf0af78e7ee50fa0fe8"
+    },
+    {
+      "file": "Adolescent_ASD_Combined.csv",
+      "sha256": "729b3f44da0e964a6563c1c22010f1825db87331523dde156b132c57e8d3e804"
+    },
+    {
+      "file": "Adult_ASD_Combined.csv",
+      "sha256": "667e1e3e01cb672e4e985b0bce13e19a80de3a9af839b75e6654655836da61e9"
+    }
+  ],
+  "group_columns": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "Age",
+    "gender",
+    "ethnicity",
+    "jaundice"
+  ],
+  "splitter": "StratifiedGroupKFold",
+  "n_splits": 5,
+  "shuffle": true,
+  "random_state": 42,
+  "initial_stratification": {
+    "mode": "class_age",
+    "fallback_reason": null
+  },
+  "cv_stratification": {
+    "mode": "class_age",
+    "fallback_reason": null
+  }
+}

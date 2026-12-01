@@ -22,7 +22,7 @@ As quatro hipóteses abaixo foram aprovadas pela equipe.
 - **H3:** é possível reduzir o número de atributos utilizados pelos classificadores com pequena perda de desempenho.
 - **H4:** a importância dos atributos varia entre as faixas etárias.
 
-Os critérios quantitativos para avaliar cada hipótese ainda deverão ser definidos. Nenhuma hipótese deve ser considerada confirmada antes da realização dos experimentos.
+O critério operacional de H3 admite perda absoluta de até 0,02 no F1-score médio frente ao modelo completo correspondente. Os critérios de interpretação de H1 a H4 estão no [protocolo experimental](protocolo_experimental.md). Nenhuma hipótese deve ser considerada confirmada antes da realização dos experimentos.
 
 ## 4. Dataset
 
@@ -51,16 +51,7 @@ A licença, a procedência dos registros, a construção do rótulo e a equival�
 
 ## 5. Modelos de classificação
 
-Modelos selecionados preliminarmente:
-
-| Modelo | Finalidade |
-|---|---|
-| Dummy Classifier | Baseline de comparação |
-| Logistic Regression | Modelo linear interpretável |
-| Random Forest | Modelo não linear baseado em árvores |
-| Support Vector Machine | Modelo baseado em margens de separação |
-
-A seleção definitiva e os respectivos hiperparâmetros serão estabelecidos durante o desenvolvimento experimental.
+Os baselines são `DummyClassifier` com estratégia `most_frequent` e uma regra baseada na soma de A1–A10. Os modelos selecionados são regressão logística e Random Forest. O SVM foi descartado para reduzir a complexidade e o custo experimental. Os valores das grades de hiperparâmetros serão definidos na etapa de otimização.
 
 ## 6. Técnicas de importância dos atributos
 
@@ -68,7 +59,7 @@ Técnicas previstas conforme orientação da professora:
 
 1. Importância por permutação (Permutation Importance).
 2. Coeficientes da regressão logística.
-3. Importância baseada na redução de impureza ou ganho.
+3. Importância baseada na redução de impureza do Random Forest.
 4. SHAP.
 5. Estudo de ablação.
 
@@ -83,11 +74,11 @@ Os procedimentos específicos de aplicação, agregação, normalização e comp
 
 ## 7. Métricas de avaliação
 
-### Métrica principal provisória
+### Métrica principal
 
 - F1-score da classe positiva (YES).
 
-### Métricas complementares previstas
+### Métricas secundárias e apresentação
 
 - Accuracy.
 - Precision.
@@ -96,9 +87,7 @@ Os procedimentos específicos de aplicação, agregação, normalização e comp
 - ROC-AUC.
 - Matriz de confusão.
 
-Quando aplicável, apresentar média e desvio-padrão das métricas obtidas na validação cruzada.
-
-A escolha definitiva das métricas e dos critérios de sucesso deverá ser formalizada antes do treinamento e da comparação experimental.
+Apresentar média e desvio-padrão das métricas na validação cruzada e resultados globais e por faixa etária.
 
 ## 8. Planejamento das etapas
 
@@ -134,6 +123,8 @@ A escolha definitiva das métricas e dos critérios de sucesso deverá ser forma
 - Versionamento das alterações autorizadas.
 
 ### Etapa 4 — Definição do protocolo experimental
+
+As decisões da etapa estão no [protocolo experimental](protocolo_experimental.md), com as decisões complementares aprovadas.
 
 - Definir a estratégia de divisão dos dados.
 - Definir a estratégia de validação.
@@ -252,33 +243,23 @@ A escolha definitiva das métricas e dos critérios de sucesso deverá ser forma
 - Proibição do uso do conjunto de teste para seleção de modelos, atributos ou hiperparâmetros.
 - Distinção entre triagem e diagnóstico clínico.
 
-## 10. Decisões provisórias
+## 10. Decisões do protocolo experimental
 
-- Modelos candidatos: Dummy Classifier, Logistic Regression, Random Forest e SVM.
-- F1-score da classe positiva como métrica principal.
-- Correlação de Spearman para comparação dos rankings.
-- Ablação individual, por grupos e avaliação Top-K.
-- Utilização de age_group como variável de análise, sem inclusão inicial como atributo preditor.
+- Usar os 14 preditores originais, manter `YES` como classe positiva e usar `age_group` para estratificação e análises por faixa etária.
+- Usar `StratifiedGroupKFold` com cinco divisões, embaralhamento e semente 42. Reservar o teste da primeira divisão e criar cinco novas dobras somente no desenvolvimento. Buscar estratificação por rótulo e faixa etária. Se inviável, usar somente o rótulo e verificar a representatividade das faixas. Preservar os grupos dos 14 preditores, verificar a ausência de sobreposição e reutilizar as divisões.
+- Tratar etnia desconhecida como `unknown` e ajustar o pré-processamento em pipelines no treino de cada divisão.
+- Selecionar configurações via Grid Search pelo F1-score médio de `YES`. Comparar rankings por Spearman no nível dos atributos originais e investigar importância por faixa inicialmente com modelos globais.
+- Avaliar ablação individual, remoção de `ethnicity`, uso exclusivo de A1–A10 e subconjuntos Top 8, Top 6 e Top 4. Para Top-K, usar Permutation Importance com F1-score de `YES` por modelo em subdivisão interna agrupada do treino de cada dobra.
+- Interpretar H1 pela comparação com o DummyClassifier, usando a regra de pontuação como evidência adicional. Interpretar H2 com as faixas descritivas de Spearman, H3 pelo limite de perda de 0,02 e H4 pela comparação de rankings e magnitudes entre faixas e dobras.
+- Calcular importâncias por atributo original com permutação antes da codificação, norma L2 para coeficientes, soma para impureza, soma com sinal seguida de média absoluta para SHAP e remoção integral para ablação.
 
-Essas decisões poderão ser revisadas mediante justificativa e aprovação da equipe.
+## 11. Decisões e verificações pendentes
 
-## 11. Decisões metodológicas pendentes
-
-- Protocolo definitivo de validação.
-- Proporções de divisão dos dados.
-- Definição e implementação da chave de agrupamento para a divisão experimental e a validação cruzada.
-- Estratégia definitiva de tratamento de duplicatas.
-- Tratamento de registros com atributos idênticos e rótulos divergentes.
-- Estratégia de imputação e codificação.
-- Estratégia de otimização dos hiperparâmetros.
-- Critérios quantitativos de avaliação das hipóteses.
-- Definição de perda de desempenho aceitável na redução de atributos.
-- Procedimento de comparação entre faixas etárias.
-- Equivalência semântica das perguntas entre os datasets.
-- Procedimento de agregação de importância de variáveis categóricas codificadas.
-- Investigação da origem da variável-alvo.
-- Avaliação de regras de pontuação como baselines adicionais.
-- Verificação formal da licença e das condições de utilização do dataset.
+- Implementar as divisões e o agrupamento aprovados. Verificar a ausência de sobreposição e a viabilidade da estratificação conjunta.
+- Detalhar as transformações de pré-processamento e os valores das grades de hiperparâmetros.
+- Aplicar os critérios de interpretação, a seleção Top-K e os procedimentos de agregação e comparação por faixa etária definidos no protocolo.
+- Avaliar as regras de pontuação como baselines adicionais.
+- Verificar a origem dos rótulos, a licença e as condições de uso, e a equivalência das perguntas entre faixas etárias.
 
 ## 12. Cuidados metodológicos específicos
 
@@ -288,7 +269,7 @@ Registros com valores idênticos não representam necessariamente o mesmo indiv�
 
 A remoção definitiva de duplicatas exige investigação, justificativa metodológica e aprovação da equipe.
 
-A limpeza experimental do notebook usa uma cópia separada. Os 4.068 registros da base consolidada são o ponto de partida do protocolo. A composição da chave de agrupamento e a verificação de que nenhum grupo cruza partições ou dobras permanecem pendentes.
+A limpeza experimental do notebook usa uma cópia separada. Os 4.068 registros da base consolidada são o ponto de partida do protocolo. A chave é composta pelos 14 preditores originais. Sua implementação e a verificação de que nenhum grupo cruza partições ou dobras permanecem pendentes.
 
 ### Construção da variável-alvo
 

@@ -5,11 +5,13 @@
 ## 1. Progresso geral
 
 - Total de etapas: 18.
-- Etapas concluídas do projeto acadêmico: 2/18.
+- Etapas concluídas do projeto acadêmico: 8/18.
 - Configuração do Codex: concluída (8/8).
-- EDA: 12/13 atividades concluídas (92,3%).
-- Progresso por quantidade de etapas: 11,1%.
-- Etapa atual: 3 — Análise exploratória dos dados (EDA).
+- EDA: 13/13 atividades concluídas (100%).
+- Protocolo experimental: 6/6 atividades concluídas (100%).
+- Pré-processamento: 5/5 atividades concluídas (100%).
+- Progresso por quantidade de etapas: 44,4%.
+- Próxima etapa: 9 — Permutation Importance, aguardando autorização.
 - Prazo de entrega: 03/12/2026.
 
 O percentual representa a quantidade de etapas concluídas, não o esforço ou o tempo necessário para finalizar o projeto.
@@ -18,12 +20,12 @@ O percentual representa a quantidade de etapas concluídas, não o esforço ou o
 
 - [x] 1. Formulação do problema e compreensão inicial do dataset.
 - [x] 2. Configuração do ambiente e repositório.
-- [ ] 3. Análise exploratória dos dados — EM ANDAMENTO.
-- [ ] 4. Definição do protocolo experimental.
-- [ ] 5. Pré-processamento.
-- [ ] 6. Treinamento inicial.
-- [ ] 7. Otimização de hiperparâmetros.
-- [ ] 8. Comparação dos modelos em validação.
+- [x] 3. Análise exploratória dos dados, incluindo versionamento.
+- [x] 4. Definição do protocolo experimental.
+- [x] 5. Pré-processamento.
+- [x] 6. Treinamento dos modelos.
+- [x] 7. Otimização de hiperparâmetros.
+- [x] 8. Comparação dos modelos em validação.
 - [ ] 9. Permutation Importance.
 - [ ] 10. Coeficientes da regressão logística.
 - [ ] 11. Importância baseada em impureza.
@@ -86,7 +88,7 @@ Status: concluída.
 
 ## 5. Etapa 3 — Análise exploratória dos dados
 
-Status: em andamento.
+Status: concluída, incluindo commit e push conforme informado pelo usuário.
 
 Notebook: `notebooks/01_exploratory_analysis.ipynb`.
 
@@ -140,7 +142,7 @@ Status: concluída na EDA. A estratégia definitiva permanece pendente.
 - Crianças: 671 (26,69%). Adolescentes: 423 (51,71%). Adultos: 11 (1,49%).
 - Classe NO: 640 ocorrências duplicadas. Classe YES: 465.
 - Foram identificados 13 grupos com atributos idênticos e rótulos divergentes, envolvendo 176 registros. A checagem salva incluiu `age_group` e excluiu `ASD_label` da chave de agrupamento.
-- Decisão provisória: preservar todos os registros e manter registros com atributos idênticos na mesma partição experimental, independentemente do rótulo. Aplicar a mesma restrição às divisões da validação cruzada. A composição da chave e a implementação ainda fazem parte da definição do protocolo.
+- Decisão da etapa 4: preservar todos os registros e manter juntos os registros com os mesmos 14 preditores, independentemente do rótulo. A regra vale para a divisão experimental e a validação cruzada. As partições agrupadas foram geradas no notebook de pré-processamento e verificadas.
 - Considerar uma análise de sensibilidade com e sem duplicatas.
 - A execução integral confirmou `df` com 4.068 registros e 16 colunas. A remoção de 1.105 duplicatas ocorreu exclusivamente na cópia `df_clean_experimental`, que ficou com 2.963 registros e 16 colunas.
 
@@ -213,7 +215,7 @@ Status: concluída.
 
 ### 3.13. Versionamento final da EDA
 
-Status: aguardando commit e push, mediante autorização.
+Status: concluída. Commit e push registrados conforme informado pelo usuário.
 
 ## 6. Questões metodológicas identificadas
 
@@ -223,10 +225,10 @@ Status: aguardando commit e push, mediante autorização.
 - Considerar a limitação da EDA sobre a base completa antes da divisão experimental.
 - As perguntas dos questionários podem apresentar diferenças semânticas entre faixas etárias.
 - A licença do dataset ainda precisa ser formalmente verificada.
-- Definir e implementar o agrupamento de perfis idênticos na divisão experimental e na validação cruzada.
+- Reutilizar as partições agrupadas e verificadas nas etapas experimentais.
 - Manter as demais pendências metodológicas registradas no `docs/planejamento.md`.
 - O tratamento definitivo dos dados será estabelecido após investigação e aprovação da equipe.
-- Nenhum modelo foi treinado e nenhuma hipótese foi confirmada até o momento.
+- H1 tem evidências favoráveis na validação interna. As hipóteses permanecem sem conclusão definitiva.
 
 ## 7. Configuração do Codex
 
@@ -241,11 +243,35 @@ Status: concluída (8/8).
 - [x] Criação e conferência do documento de progresso.
 - [x] Teste de funcionamento seguindo as instruções do projeto.
 
-## 8. Próxima atividade prevista
+## 8. Etapa 4 e próxima etapa prevista
 
-Concluir a atividade 3.13 com o commit e o push, mediante autorização explícita.
+A etapa 4 está concluída (6/6). O [protocolo experimental](protocolo_experimental.md) incorpora as decisões aprovadas sobre divisões agrupadas, interpretação das hipóteses, seleção Top-K e agregação de importância por atributo original.
 
-Após o versionamento, a próxima etapa é a etapa 4 — Definição do protocolo experimental.
+### Etapa 5 — Pré-processamento
+
+Status: concluída (5/5).
+
+- O [notebook de pré-processamento](../notebooks/02_preprocessing.ipynb) prepara a base com 4.068 registros, define as partições e dobras agrupadas e verifica sua integridade.
+- O módulo `src/preprocessing.py` contém as transformações reutilizáveis. A demonstração ajusta os preprocessadores exclusivamente no treino da primeira dobra e aplica as mesmas transformações à validação.
+- As partições preservaram os 4.068 registros e 2.950 grupos. A divisão inicial produziu 3.254 registros de desenvolvimento e 814 de teste. A estratificação por classe e faixa etária foi usada na divisão inicial e nas cinco dobras, sem sobreposição de registros ou grupos.
+- Na primeira dobra, os dois pipelines produziram 27 atributos numéricos e finitos, com 2.603 registros de treino e 651 de validação. `Age` foi padronizada com ajuste no treino para a regressão logística e preservada na escala original para o Random Forest.
+- O CSV de partições e o JSON de metadados foram conferidos com os hashes dos três CSVs originais e com a reprodução independente das divisões aprovadas.
+
+### Etapas 6 a 8 — Treinamento, otimização e comparação
+
+Status: concluídas. Resultados analisados e aprovados pelo usuário.
+
+- O [notebook de treinamento](../notebooks/03_model_training.ipynb) e o módulo `src/model_evaluation.py` reutilizam os preprocessadores e as cinco dobras persistidas no desenvolvimento. O teste permanece reservado.
+- Foram implementados o DummyClassifier, as regras de pontuação fixa e ajustável, a regressão logística e o Random Forest com as grades aprovadas e seleção pelo F1 de YES. A comparação usa predições out-of-fold globais e por faixa etária.
+- As predições out-of-fold cobrem os 3.254 registros de desenvolvimento em cada uma das sete abordagens, nas dobras aprovadas. As contagens das matrizes de confusão conferem com as predições. As 58 combinações das grades foram válidas e não houve avisos ou erros registrados. Os 814 registros de teste permaneceram fora do ajuste e da avaliação.
+- H1 tem evidências favoráveis na validação interna: as quatro configurações supervisionadas superaram o DummyClassifier em F1 de YES nas cinco dobras. A evidência é preliminar.
+- F1 médio de YES: 0,9364 para o Random Forest otimizado e 0,8395 para a regressão logística otimizada.
+- A regra ajustável selecionou soma ≥ 4 nas cinco dobras. A regra fixa de soma ≥ 7 reproduziu os rótulos dos 589 adultos do desenvolvimento, com 435 verdadeiros negativos e 154 verdadeiros positivos.
+- O Grid Search usa desvio-padrão populacional (`ddof=0`, divisor 5). As tabelas comparativas usam desvio-padrão amostral (`ddof=1`, divisor 4). Com os mesmos cinco valores de F1, os desvios foram 0,01456 e 0,01628 para Random Forest e 0,01568 e 0,01754 para regressão logística, respectivamente.
+- As estimativas das configurações otimizadas podem ser otimistas porque as mesmas dobras serviram à seleção e à avaliação. A EDA examinou a base completa previamente. A comparação é interna e mede a reprodução dos rótulos de triagem disponíveis. A seleção do modelo final permanece pendente.
+- A documentação das versões anteriores esclarece parcialmente a origem de `ASD_label`. O procedimento original de rotulagem, a licença da V3 e a equivalência das perguntas entre faixas etárias permanecem pendentes.
+
+A próxima etapa é a **9 — Permutation Importance**. O início depende de autorização.
 
 ## 9. Regras de atualização
 

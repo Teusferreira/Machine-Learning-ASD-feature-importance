@@ -1,0 +1,12 @@
+{
+  "logistic_optimized": {
+    "classifier__C": 0.01,
+    "classifier__class_weight": "balanced"
+  },
+  "forest_optimized": {
+    "classifier__class_weight": "balanced",
+    "classifier__max_depth": 20,
+    "classifier__min_samples_leaf": 1,
+    "classifier__n_estimators": 200
+  }
+}
