@@ -1,13 +1,13 @@
 # Acompanhamento do projeto — ASD Screening: Feature Importance
 
-Última atualização: 30/11/2026.
+Última atualização: 01/12/2026.
 
 ## 1. Progresso geral
 
 - Total de etapas: 18.
 - Etapas concluídas do projeto acadêmico: 2/18.
 - Configuração do Codex: concluída (8/8).
-- EDA: 7/13 atividades concluídas (53,8%).
+- EDA: 12/13 atividades concluídas (92,3%).
 - Progresso por quantidade de etapas: 11,1%.
 - Etapa atual: 3 — Análise exploratória dos dados (EDA).
 - Prazo de entrega: 03/12/2026.
@@ -142,7 +142,7 @@ Status: concluída na EDA. A estratégia definitiva permanece pendente.
 - Foram identificados 13 grupos com atributos idênticos e rótulos divergentes, envolvendo 176 registros. A checagem salva incluiu `age_group` e excluiu `ASD_label` da chave de agrupamento.
 - Decisão provisória: preservar todos os registros e manter registros com atributos idênticos na mesma partição experimental, independentemente do rótulo. Aplicar a mesma restrição às divisões da validação cruzada. A composição da chave e a implementação ainda fazem parte da definição do protocolo.
 - Considerar uma análise de sensibilidade com e sem duplicatas.
-- O notebook ainda contém uma remoção experimental com `drop_duplicates()`, que reduziu a base de 4.068 para 2.963 registros. A revisão desse trecho e a separação explícita entre as duas bases permanecem pendentes.
+- A execução integral confirmou `df` com 4.068 registros e 16 colunas. A remoção de 1.105 duplicatas ocorreu exclusivamente na cópia `df_clean_experimental`, que ficou com 2.963 registros e 16 colunas.
 
 ### 3.5. Validação dos dados e outliers
 
@@ -173,26 +173,57 @@ Status: concluída.
 - Icterícia: diferença de 12,17 pontos percentuais na proporção de YES entre registros com e sem histórico.
 - As associações observadas são descritivas. Elas não demonstram causalidade nem determinam diretamente a importância preditiva.
 
-### Atividades pendentes da EDA
+### 3.8. Correlações e redundâncias
 
-- [ ] 3.6. Análise univariada.
-- [ ] 3.7. Análise bivariada.
-- [ ] 3.8. Correlações e redundâncias.
-- [ ] 3.9. Análise por faixa etária.
-- [ ] 3.10. Investigação da possível regra de classificação.
-- [ ] 3.11. Consolidação dos resultados exploratórios.
-- [ ] 3.12. Revisão metodológica.
-- [ ] 3.13. Versionamento final da EDA, mediante autorização.
+Status: concluída.
+
+- Os 45 pares de perguntas tiveram correlação de Pearson positiva na base consolidada. A maior foi A3–A4 (0,57), abaixo do limiar exploratório de 0,70.
+- A10 apresentou as menores correlações com as demais perguntas. Entre adolescentes, A5–A6 e A3–A4 ultrapassaram 0,70.
+- A redundância preditiva permanece como questão para a ablação.
+
+### 3.9. Análise por faixa etária
+
+Status: concluída.
+
+- Proporção da classe YES: 59,94% nas crianças, 53,30% nos adolescentes e 26,09% nos adultos.
+- A9 teve o maior contraste de proporções de YES entre as respostas 0 e 1 em crianças e adultos. A5 teve o maior contraste entre adolescentes.
+- A associação com gênero inverteu a direção no grupo adulto. As diferenças de composição e a equivalência ainda não verificada das perguntas limitam a interpretação.
+
+### 3.10. Investigação da possível regra de classificação
+
+Status: concluída quanto à exploração.
+
+- A soma de A1–A10 superior a 7 teve concordância global de 67,01%. Entre os limiares testados, a soma maior ou igual a 4 teve a maior concordância global (81,07%).
+- A soma maior ou igual a 7 teve 76,33% de concordância global e 100% nos 736 adultos. Nenhum limiar testado reproduziu todos os rótulos de crianças ou adolescentes.
+- A avaliação usou a base completa. A origem dos rótulos e a avaliação de regras como baselines adicionais permanecem pendentes.
+
+### 3.11. Consolidação dos resultados exploratórios
+
+Status: concluída.
+
+- A seção 2.11 do notebook reúne os resultados da EDA e suas implicações para as quatro hipóteses, que permanecem em aberto.
+
+### 3.12. Revisão metodológica
+
+Status: concluída.
+
+- Após reiniciar o kernel, o usuário executou o notebook integralmente. As 75 células de código têm contadores consecutivos e as saídas salvas não contêm erros.
+- A checagem final de preservação passou. `df` manteve 4.068 registros e 16 colunas, e `df_clean_experimental` terminou com 2.963 registros e 16 colunas.
+- Os 18 gráficos esperados estão em `result/figures/`. O arquivo `age_boxplot.png` foi conferido visualmente e exibe a distribuição de idade das três faixas etárias.
+
+### 3.13. Versionamento final da EDA
+
+Status: aguardando commit e push, mediante autorização.
 
 ## 6. Questões metodológicas identificadas
 
 - A remoção de duplicatas pode alterar a representatividade dos grupos.
 - Não existe identificação individual conhecida que permita afirmar que registros idênticos representam a mesma pessoa.
-- A associação entre a soma das respostas A1–A10 e o rótulo ainda não foi verificada nas saídas salvas.
-- A possível regra de classificação ainda precisa ser investigada experimentalmente.
+- Investigar a origem dos rótulos e avaliar regras de pontuação como baselines adicionais.
+- Considerar a limitação da EDA sobre a base completa antes da divisão experimental.
 - As perguntas dos questionários podem apresentar diferenças semânticas entre faixas etárias.
 - A licença do dataset ainda precisa ser formalmente verificada.
-- Revisar a remoção experimental de duplicatas e separar explicitamente a base original consolidada da base experimentalmente tratada.
+- Definir e implementar o agrupamento de perfis idênticos na divisão experimental e na validação cruzada.
 - Manter as demais pendências metodológicas registradas no `docs/planejamento.md`.
 - O tratamento definitivo dos dados será estabelecido após investigação e aprovação da equipe.
 - Nenhum modelo foi treinado e nenhuma hipótese foi confirmada até o momento.
@@ -212,9 +243,9 @@ Status: concluída (8/8).
 
 ## 8. Próxima atividade prevista
 
-3.8 — Correlações e redundâncias entre atributos.
+Concluir a atividade 3.13 com o commit e o push, mediante autorização explícita.
 
-A execução requer autorização explícita.
+Após o versionamento, a próxima etapa é a etapa 4 — Definição do protocolo experimental.
 
 ## 9. Regras de atualização
 

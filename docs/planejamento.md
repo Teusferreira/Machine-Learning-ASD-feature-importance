@@ -45,7 +45,7 @@ Os critérios quantitativos para avaliar cada hipótese ainda deverão ser defin
 - Classes: YES e NO.
 - Atributo adicional: age_group, criado durante a consolidação.
 
-O problema consiste em uma classificação binária do resultado da triagem, e não no diagnóstico clínico do TEA.
+O problema consiste em classificar o rótulo binário de triagem `ASD_label` fornecido pelo dataset. A origem operacional do rótulo e a existência de confirmação diagnóstica independente permanecem por verificar.
 
 A licença, a procedência dos registros, a construção do rótulo e a equivalência das perguntas entre faixas etárias deverão ser verificadas.
 
@@ -244,7 +244,8 @@ A escolha definitiva das métricas e dos critérios de sucesso deverá ser forma
 - Investigação das quatro hipóteses de pesquisa.
 - Investigação da importância dos atributos por diferentes técnicas.
 - Análise por faixa etária, sem análise regional.
-- Preservação dos arquivos originais.
+- Preservação dos arquivos originais e dos 4.068 registros da base consolidada inicial.
+- Agrupamento de registros com atributos idênticos na divisão experimental e na validação cruzada, independentemente do rótulo.
 - Utilização da semente aleatória 42.
 - Prevenção de vazamento de dados.
 - Ajuste do pré-processamento exclusivamente nos dados de treinamento de cada divisão.
@@ -265,7 +266,8 @@ Essas decisões poderão ser revisadas mediante justificativa e aprovação da e
 
 - Protocolo definitivo de validação.
 - Proporções de divisão dos dados.
-- Estratégia de tratamento de duplicatas.
+- Definição e implementação da chave de agrupamento para a divisão experimental e a validação cruzada.
+- Estratégia definitiva de tratamento de duplicatas.
 - Tratamento de registros com atributos idênticos e rótulos divergentes.
 - Estratégia de imputação e codificação.
 - Estratégia de otimização dos hiperparâmetros.
@@ -275,6 +277,7 @@ Essas decisões poderão ser revisadas mediante justificativa e aprovação da e
 - Equivalência semântica das perguntas entre os datasets.
 - Procedimento de agregação de importância de variáveis categóricas codificadas.
 - Investigação da origem da variável-alvo.
+- Avaliação de regras de pontuação como baselines adicionais.
 - Verificação formal da licença e das condições de utilização do dataset.
 
 ## 12. Cuidados metodológicos específicos
@@ -285,19 +288,19 @@ Registros com valores idênticos não representam necessariamente o mesmo indiv�
 
 A remoção definitiva de duplicatas exige investigação, justificativa metodológica e aprovação da equipe.
 
-Também deve ser avaliado o risco de registros relacionados aparecerem simultaneamente em diferentes partições experimentais.
+A limpeza experimental do notebook usa uma cópia separada. Os 4.068 registros da base consolidada são o ponto de partida do protocolo. A composição da chave de agrupamento e a verificação de que nenhum grupo cruza partições ou dobras permanecem pendentes.
 
 ### Construção da variável-alvo
 
-Investigar a relação entre a soma das respostas A1–A10 e ASD_label.
+A EDA verificou a concordância entre a soma das respostas A1–A10 e `ASD_label` na base completa. A origem do rótulo permanece pendente.
 
 Caso o rótulo seja derivado das respostas utilizadas como atributos, o desempenho dos classificadores poderá refletir a reprodução da regra de triagem, e não uma capacidade independente de identificação do TEA.
 
-Avaliar a inclusão de um baseline baseado na regra de pontuação, caso sua construção seja confirmada.
+Avaliar regras de pontuação como baselines adicionais no protocolo experimental. A concordância observada na EDA é descritiva.
 
 ### Análise exploratória
 
-A análise da base completa deve ter caráter descritivo. Decisões de seleção de atributos e configuração experimental deverão ser avaliadas utilizando os dados de desenvolvimento, sem recorrer ao conjunto de teste reservado.
+A EDA foi realizada sobre a base completa antes da divisão experimental. Essa exposição prévia limita a independência da avaliação posterior. Os resultados exploratórios têm caráter descritivo. Decisões de seleção de atributos e configuração experimental deverão ser avaliadas utilizando os dados de desenvolvimento, sem recorrer ao conjunto de teste reservado.
 
 ### Faixas etárias
 
