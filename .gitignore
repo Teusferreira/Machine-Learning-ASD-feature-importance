@@ -14,3 +14,37 @@ __pycache__/
 
 # Variáveis de ambiente
 .env
+.env.*
+/.streamlit/secrets.toml
+/credentials.local.json
+/secrets.local.json
+
+# Cópias integrais dos notebooks, somente para uso local
+/.local/notebooks/
+
+# Partições, previsões e explicações por registro
+/data/processed/experimental_partitions.csv
+/result/tables/ablation_internal_assignments.csv
+/result/tables/ablation_oof_predictions.csv
+/result/tables/audit_age_baseline_predictions.csv
+/result/tables/audit_nearest_profiles.csv
+/result/tables/audit_reduced_profiles_grouped_assignments.csv
+/result/tables/audit_reduced_profiles_official_overlap_by_record.csv
+/result/tables/audit_reduced_profiles_predictions.csv
+/result/tables/audit_reproduction_predictions.csv
+/result/tables/feature_importance_shap_individual.csv
+/result/tables/final_test_predictions.csv
+/result/tables/training_oof_predictions.csv
+
+# Agregados granulares pendentes de revisão
+/result/tables/audit_hamming_metrics.csv
+/result/tables/audit_zero_scores_by_ethnicity.csv
+/result/tables/audit_zero_scores_joint.csv
+/result/tables/final_model_errors_by_age_and_sum.csv
+/result/tables/final_model_score_summary.csv
+/result/tables/final_model_scores_by_age_and_outcome.csv
+/result/tables/final_roc_points.csv
+
+# Pacote do modelo mantido localmente
+/models/random_forest_pipeline.joblib
+/models/model_metadata.json

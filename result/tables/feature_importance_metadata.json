@@ -1,4 +1,5 @@
 {
+  "hash_convention": "sha256-crlf-to-lf",
   "versions": {
     "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
     "numpy": "2.5.5",
@@ -21,7 +22,7 @@
       "classifier__n_estimators": 200
     }
   },
-  "hyperparameters_sha256": "18d23b546a93d6e2aaa99315200cd592a7454601d5ec4a14db4f26010b84e37f",
+  "hyperparameters_sha256": "c00ad0daf8f4b951c2577221325fa63d55340c07d6dba6c6dce0a0bebdda9146",
   "partitions_sha256": "fac2ea8f5e06c89d0f162883716e95ab9eac92624d8f07886eb5839f175db3f3",
-  "partition_metadata_sha256": "b98ca4757b75b93e3fb88b7d2e127521abb049ca51bdebbb01b2871539791e99"
+  "partition_metadata_sha256": "335af48e14fab2cf6d2c9f36213e9397b296644ac321ff2cd984f6dbaf5970bf"
 }

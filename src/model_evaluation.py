@@ -1,6 +1,5 @@
 """Carregamento das divisões aprovadas e avaliação no desenvolvimento."""
 
-from hashlib import sha256
 from io import BytesIO
 import json
 from time import perf_counter
@@ -12,12 +11,15 @@ from sklearn.base import clone
 from sklearn.metrics import confusion_matrix, f1_score, make_scorer, roc_auc_score
 from sklearn.model_selection import GridSearchCV
 
+from .hashing import sha256_digest
 from .preprocessing import PREDICTOR_COLUMNS, QUESTION_COLUMNS, normalize_ethnicity
 
 
 RANDOM_STATE = 42
 F1_YES = make_scorer(f1_score, pos_label=1, zero_division=0)
 METRICS = ("accuracy", "precision", "recall", "specificity", "f1", "roc_auc")
+# SHA-256 normalizado do manifesto aprovado, registrado nas etapas 12 e 16.
+APPROVED_MANIFEST_SHA256 = "fac2ea8f5e06c89d0f162883716e95ab9eac92624d8f07886eb5839f175db3f3"
 SOURCES = (
     ("Child_ASD_Combined.csv", "child", 2514),
     ("Adolescent_ASD_Combined.csv", "adolescent", 818),
@@ -44,8 +46,10 @@ def load_development(project_root):
         if metadata[phase]["mode"] not in {"class_age", "class_only"}:
             raise ValueError(f"Modo de estratificação inválido: {phase}.")
 
+    manifest_path = processed / "experimental_partitions.csv"
+    manifest_bytes = manifest_path.read_bytes()
     manifest = pd.read_csv(
-        processed / "experimental_partitions.csv",
+        BytesIO(manifest_bytes),
         dtype={"record_id": "int64", "group_id": "int64", "validation_fold": "Int8"},
     )
     expected_columns = ["record_id", "group_id", "partition", "validation_fold"]
@@ -68,6 +72,13 @@ def load_development(project_root):
     ):
         raise ValueError("Partições com grupos compartilhados ou dobras incompatíveis.")
 
+    actual_hash = sha256_digest(manifest_bytes, text=True)
+    if actual_hash != APPROVED_MANIFEST_SHA256:
+        raise ValueError(
+            f"SHA-256 normalizado divergente no manifesto {manifest_path.name}. "
+            f"Esperado: {APPROVED_MANIFEST_SHA256}. Encontrado: {actual_hash}."
+        )
+
     source_files = metadata["sources"]
     if [source["file"] for source in source_files] != [name for name, _, _ in SOURCES]:
         raise ValueError("Ordem dos CSVs incompatível com a consolidação original.")
@@ -76,7 +87,7 @@ def load_development(project_root):
     offset = 0
     for (filename, age_group, expected_rows), source in zip(SOURCES, source_files):
         raw_bytes = (project_root / "data" / "raw" / filename).read_bytes()
-        if sha256(raw_bytes).hexdigest() != source["sha256"]:
+        if sha256_digest(raw_bytes, text=True) != source["sha256"]:
             raise ValueError(f"Hash divergente no CSV original: {filename}.")
         frame = pd.read_csv(BytesIO(raw_bytes))
         if len(frame) != expected_rows or set(frame.columns) != {*PREDICTOR_COLUMNS, "ASD_label"}:

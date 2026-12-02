@@ -1,0 +1,6 @@
+fold,mode,selected,reason,n_train,n_validation
+1,class_age,True,,2083,520
+2,class_age,True,,2082,521
+3,class_age,True,,2082,521
+4,class_age,True,,2082,521
+5,class_age,True,,2082,522

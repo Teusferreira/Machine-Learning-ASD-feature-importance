@@ -1,0 +1,13 @@
+model_left,technique_left,scope_left,model_right,technique_right,scope_right,comparison,rho_aggregated,agreement,rho_fold_mean,rho_fold_std,n_defined_folds,n_undefined_folds
+logistic_optimized,permutation,child,logistic_optimized,permutation,adolescent,between_ages,0.7582417582417583,strong,0.35032967032967033,0.3608333415837603,5,0
+logistic_optimized,permutation,child,logistic_optimized,permutation,adult,between_ages,0.7494505494505495,strong,0.4927472527472528,0.2859610092803631,5,0
+logistic_optimized,permutation,adolescent,logistic_optimized,permutation,adult,between_ages,0.6879120879120879,moderate,0.20791208791208787,0.1323580642311182,5,0
+logistic_optimized,shap,child,logistic_optimized,shap,adolescent,between_ages,0.7978021978021977,strong,0.8057142857142857,0.07704229380292445,5,0
+logistic_optimized,shap,child,logistic_optimized,shap,adult,between_ages,0.8725274725274725,strong,0.8901098901098902,0.07401080545267139,5,0
+logistic_optimized,shap,adolescent,logistic_optimized,shap,adult,between_ages,0.7054945054945055,strong,0.7098901098901099,0.0474440288899404,5,0
+forest_optimized,permutation,child,forest_optimized,permutation,adolescent,between_ages,0.6175824175824175,moderate,0.4206593406593407,0.24655383514348028,5,0
+forest_optimized,permutation,child,forest_optimized,permutation,adult,between_ages,0.6703296703296703,moderate,0.5358241758241757,0.18215524629272234,5,0
+forest_optimized,permutation,adolescent,forest_optimized,permutation,adult,between_ages,0.2043956043956044,weak,0.22373626373626374,0.21970548179787686,5,0
+forest_optimized,shap,child,forest_optimized,shap,adolescent,between_ages,0.832967032967033,strong,0.7274725274725276,0.12537108305012448,5,0
+forest_optimized,shap,child,forest_optimized,shap,adult,between_ages,0.6263736263736264,moderate,0.6782417582417584,0.11497677792240353,5,0
+forest_optimized,shap,adolescent,forest_optimized,shap,adult,between_ages,0.21318681318681318,weak,0.2879120879120879,0.11993638373311871,5,0

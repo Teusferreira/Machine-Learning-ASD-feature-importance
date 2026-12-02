@@ -1,0 +1,6 @@
+fold,n_train,n_validation,n_train_groups,n_validation_groups,shared_effective_profiles,shared_literal_profiles
+1,2603,651,1310,327,0,0
+2,2604,650,1307,330,0,0
+3,2603,651,1308,329,0,0
+4,2603,651,1311,326,0,0
+5,2603,651,1312,325,0,0

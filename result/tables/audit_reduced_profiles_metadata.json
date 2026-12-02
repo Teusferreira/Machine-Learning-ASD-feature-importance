@@ -1,0 +1,30 @@
+{
+  "n_development": 3254,
+  "n_folds": 5,
+  "seed": 42,
+  "stratification": "class_age",
+  "group_columns": [
+    "Age",
+    "gender",
+    "ethnicity",
+    "jaundice",
+    "question_sum"
+  ],
+  "n_reduced_groups": 1637,
+  "ethnicity_grouping": "normalize_ethnicity",
+  "hyperparameters": {
+    "classifier__class_weight": "balanced",
+    "classifier__max_depth": 20,
+    "classifier__min_samples_leaf": 1,
+    "classifier__n_estimators": 200
+  },
+  "reference_metric_atol": 1e-10,
+  "python": "3.12.4",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "scikit_learn": "1.9.1",
+  "official_prediction_sources": {
+    "all_14": "training_oof_predictions.csv",
+    "sum_and_demographic_clinical": "reconstructed_and_checked_against_audit_feature_sets"
+  }
+}

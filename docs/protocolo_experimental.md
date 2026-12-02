@@ -75,3 +75,11 @@ Usar o teste reservado após concluir a seleção. Manter fixos os modelos, atri
 Considerar possíveis vieses demográficos e efeitos dos registros repetidos. A regra de soma ≥ 7 concordou com 100% dos rótulos entre adultos na EDA. A previsão do rótulo fornecido pelo dataset é uma tarefa de triagem, cuja relação com eventual confirmação diagnóstica independente permanece por verificar.
 
 Verificar a licença e suas condições de uso, a origem dos rótulos e a equivalência das perguntas entre faixas etárias.
+
+### Decisão da etapa 15 antes da avaliação no teste
+
+A equipe aprovou como modelo final o Random Forest completo otimizado, com A1–A10, `Age`, `gender`, `ethnicity` e `jaundice`. Nas cinco dobras de desenvolvimento, esse modelo obteve as maiores médias de F1 (0,9364), ROC-AUC (0,9836) e recall (0,9362) entre os candidatos comparados do protocolo principal. As reduções avaliadas não ofereceram benefício suficiente para justificar as perdas de desempenho observadas.
+
+A configuração fica congelada antes da avaliação no teste. O RF usa 200 árvores, profundidade máxima 20, mínimo de um registro por folha, pesos de classe balanceados, semente 42 e os demais parâmetros da configuração aprovada. O pré-processamento é o mesmo do RF otimizado, e a decisão de classe usa `predict`. O ajuste único usa os 3.254 registros de desenvolvimento. O teste de 814 registros serve exclusivamente à avaliação final. É proibido mudar a escolha, os atributos, os hiperparâmetros ou o limiar com base no teste.
+
+A escolha atende ao objetivo acadêmico de classificar os rótulos do dataset. A auditoria deixou em aberto a possível circularidade do rótulo, a influência de atalhos demográficos, o efeito da proximidade de perfis e a generalização para outras amostras. A origem operacional do rótulo e a equivalência das perguntas entre faixas permanecem incertas. O desempenho mede a reprodução do rótulo de triagem e não estabelece validade diagnóstica clínica.

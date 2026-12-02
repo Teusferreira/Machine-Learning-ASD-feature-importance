@@ -1,0 +1,9 @@
+model_left,technique_left,scope_left,model_right,technique_right,scope_right,comparison,rho_aggregated,agreement,rho_fold_mean,rho_fold_std,n_defined_folds,n_undefined_folds
+logistic_optimized,permutation,all,logistic_optimized,logistic_coefficients,all,within_model,0.4681318681318682,moderate,0.47516483516483515,0.06619727682467412,5,0
+logistic_optimized,permutation,all,logistic_optimized,shap,all,within_model,0.5032967032967033,moderate,0.5226373626373627,0.14738717826319528,5,0
+logistic_optimized,logistic_coefficients,all,logistic_optimized,shap,all,within_model,0.8593406593406594,strong,0.8523076923076923,0.02925637150293406,5,0
+forest_optimized,permutation,all,forest_optimized,gini_impurity,all,within_model,0.8769230769230769,strong,0.7195604395604395,0.1007830709395016,5,0
+forest_optimized,permutation,all,forest_optimized,shap,all,within_model,0.7846153846153847,strong,0.6492307692307693,0.0765390729131566,5,0
+forest_optimized,gini_impurity,all,forest_optimized,shap,all,within_model,0.8505494505494505,strong,0.8224175824175823,0.03864633782915739,5,0
+logistic_optimized,permutation,all,forest_optimized,permutation,all,between_models,0.44175824175824174,moderate,0.42505494505494507,0.10135657559336028,5,0
+logistic_optimized,shap,all,forest_optimized,shap,all,between_models,0.8109890109890111,strong,0.8268131868131867,0.08297103549038409,5,0

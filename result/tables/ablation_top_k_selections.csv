@@ -1,0 +1,181 @@
+approach,fold,scenario,attributes,n_features,n_removed,pct_removed,attribute
+logistic_optimized,1,top_8,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8"", ""A1"", ""A4""]",8,6,42.85714285714286,A9
+logistic_optimized,1,top_8,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8"", ""A1"", ""A4""]",8,6,42.85714285714286,Age
+logistic_optimized,1,top_8,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8"", ""A1"", ""A4""]",8,6,42.85714285714286,A2
+logistic_optimized,1,top_8,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8"", ""A1"", ""A4""]",8,6,42.85714285714286,A7
+logistic_optimized,1,top_8,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8"", ""A1"", ""A4""]",8,6,42.85714285714286,A5
+logistic_optimized,1,top_8,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8"", ""A1"", ""A4""]",8,6,42.85714285714286,A8
+logistic_optimized,1,top_8,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8"", ""A1"", ""A4""]",8,6,42.85714285714286,A1
+logistic_optimized,1,top_8,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8"", ""A1"", ""A4""]",8,6,42.85714285714286,A4
+logistic_optimized,1,top_6,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8""]",6,8,57.14285714285714,A9
+logistic_optimized,1,top_6,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8""]",6,8,57.14285714285714,Age
+logistic_optimized,1,top_6,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8""]",6,8,57.14285714285714,A2
+logistic_optimized,1,top_6,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8""]",6,8,57.14285714285714,A7
+logistic_optimized,1,top_6,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8""]",6,8,57.14285714285714,A5
+logistic_optimized,1,top_6,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8""]",6,8,57.14285714285714,A8
+logistic_optimized,1,top_4,"[""A9"", ""Age"", ""A2"", ""A7""]",4,10,71.42857142857143,A9
+logistic_optimized,1,top_4,"[""A9"", ""Age"", ""A2"", ""A7""]",4,10,71.42857142857143,Age
+logistic_optimized,1,top_4,"[""A9"", ""Age"", ""A2"", ""A7""]",4,10,71.42857142857143,A2
+logistic_optimized,1,top_4,"[""A9"", ""Age"", ""A2"", ""A7""]",4,10,71.42857142857143,A7
+forest_optimized,1,top_8,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity"", ""A2"", ""A4""]",8,6,42.85714285714286,gender
+forest_optimized,1,top_8,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity"", ""A2"", ""A4""]",8,6,42.85714285714286,A7
+forest_optimized,1,top_8,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity"", ""A2"", ""A4""]",8,6,42.85714285714286,A9
+forest_optimized,1,top_8,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity"", ""A2"", ""A4""]",8,6,42.85714285714286,Age
+forest_optimized,1,top_8,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity"", ""A2"", ""A4""]",8,6,42.85714285714286,A1
+forest_optimized,1,top_8,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity"", ""A2"", ""A4""]",8,6,42.85714285714286,ethnicity
+forest_optimized,1,top_8,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity"", ""A2"", ""A4""]",8,6,42.85714285714286,A2
+forest_optimized,1,top_8,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity"", ""A2"", ""A4""]",8,6,42.85714285714286,A4
+forest_optimized,1,top_6,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity""]",6,8,57.14285714285714,gender
+forest_optimized,1,top_6,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity""]",6,8,57.14285714285714,A7
+forest_optimized,1,top_6,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity""]",6,8,57.14285714285714,A9
+forest_optimized,1,top_6,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity""]",6,8,57.14285714285714,Age
+forest_optimized,1,top_6,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity""]",6,8,57.14285714285714,A1
+forest_optimized,1,top_6,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity""]",6,8,57.14285714285714,ethnicity
+forest_optimized,1,top_4,"[""gender"", ""A7"", ""A9"", ""Age""]",4,10,71.42857142857143,gender
+forest_optimized,1,top_4,"[""gender"", ""A7"", ""A9"", ""Age""]",4,10,71.42857142857143,A7
+forest_optimized,1,top_4,"[""gender"", ""A7"", ""A9"", ""Age""]",4,10,71.42857142857143,A9
+forest_optimized,1,top_4,"[""gender"", ""A7"", ""A9"", ""Age""]",4,10,71.42857142857143,Age
+logistic_optimized,2,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A7""]",8,6,42.85714285714286,Age
+logistic_optimized,2,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A7""]",8,6,42.85714285714286,A9
+logistic_optimized,2,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A7""]",8,6,42.85714285714286,A4
+logistic_optimized,2,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A7""]",8,6,42.85714285714286,A5
+logistic_optimized,2,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A7""]",8,6,42.85714285714286,A2
+logistic_optimized,2,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A7""]",8,6,42.85714285714286,A6
+logistic_optimized,2,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A7""]",8,6,42.85714285714286,A8
+logistic_optimized,2,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A7""]",8,6,42.85714285714286,A7
+logistic_optimized,2,top_6,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6""]",6,8,57.14285714285714,Age
+logistic_optimized,2,top_6,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6""]",6,8,57.14285714285714,A9
+logistic_optimized,2,top_6,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6""]",6,8,57.14285714285714,A4
+logistic_optimized,2,top_6,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6""]",6,8,57.14285714285714,A5
+logistic_optimized,2,top_6,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6""]",6,8,57.14285714285714,A2
+logistic_optimized,2,top_6,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6""]",6,8,57.14285714285714,A6
+logistic_optimized,2,top_4,"[""Age"", ""A9"", ""A4"", ""A5""]",4,10,71.42857142857143,Age
+logistic_optimized,2,top_4,"[""Age"", ""A9"", ""A4"", ""A5""]",4,10,71.42857142857143,A9
+logistic_optimized,2,top_4,"[""Age"", ""A9"", ""A4"", ""A5""]",4,10,71.42857142857143,A4
+logistic_optimized,2,top_4,"[""Age"", ""A9"", ""A4"", ""A5""]",4,10,71.42857142857143,A5
+forest_optimized,2,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5"", ""A1"", ""A2""]",8,6,42.85714285714286,ethnicity
+forest_optimized,2,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5"", ""A1"", ""A2""]",8,6,42.85714285714286,Age
+forest_optimized,2,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5"", ""A1"", ""A2""]",8,6,42.85714285714286,A7
+forest_optimized,2,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5"", ""A1"", ""A2""]",8,6,42.85714285714286,A9
+forest_optimized,2,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5"", ""A1"", ""A2""]",8,6,42.85714285714286,A4
+forest_optimized,2,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5"", ""A1"", ""A2""]",8,6,42.85714285714286,A5
+forest_optimized,2,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5"", ""A1"", ""A2""]",8,6,42.85714285714286,A1
+forest_optimized,2,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5"", ""A1"", ""A2""]",8,6,42.85714285714286,A2
+forest_optimized,2,top_6,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5""]",6,8,57.14285714285714,ethnicity
+forest_optimized,2,top_6,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5""]",6,8,57.14285714285714,Age
+forest_optimized,2,top_6,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5""]",6,8,57.14285714285714,A7
+forest_optimized,2,top_6,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5""]",6,8,57.14285714285714,A9
+forest_optimized,2,top_6,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5""]",6,8,57.14285714285714,A4
+forest_optimized,2,top_6,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5""]",6,8,57.14285714285714,A5
+forest_optimized,2,top_4,"[""ethnicity"", ""Age"", ""A7"", ""A9""]",4,10,71.42857142857143,ethnicity
+forest_optimized,2,top_4,"[""ethnicity"", ""Age"", ""A7"", ""A9""]",4,10,71.42857142857143,Age
+forest_optimized,2,top_4,"[""ethnicity"", ""Age"", ""A7"", ""A9""]",4,10,71.42857142857143,A7
+forest_optimized,2,top_4,"[""ethnicity"", ""Age"", ""A7"", ""A9""]",4,10,71.42857142857143,A9
+logistic_optimized,3,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A3""]",8,6,42.85714285714286,Age
+logistic_optimized,3,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A3""]",8,6,42.85714285714286,A9
+logistic_optimized,3,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A3""]",8,6,42.85714285714286,A4
+logistic_optimized,3,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A3""]",8,6,42.85714285714286,A5
+logistic_optimized,3,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A3""]",8,6,42.85714285714286,A2
+logistic_optimized,3,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A3""]",8,6,42.85714285714286,A6
+logistic_optimized,3,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A3""]",8,6,42.85714285714286,A8
+logistic_optimized,3,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A3""]",8,6,42.85714285714286,A3
+logistic_optimized,3,top_6,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6""]",6,8,57.14285714285714,Age
+logistic_optimized,3,top_6,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6""]",6,8,57.14285714285714,A9
+logistic_optimized,3,top_6,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6""]",6,8,57.14285714285714,A4
+logistic_optimized,3,top_6,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6""]",6,8,57.14285714285714,A5
+logistic_optimized,3,top_6,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6""]",6,8,57.14285714285714,A2
+logistic_optimized,3,top_6,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6""]",6,8,57.14285714285714,A6
+logistic_optimized,3,top_4,"[""Age"", ""A9"", ""A4"", ""A5""]",4,10,71.42857142857143,Age
+logistic_optimized,3,top_4,"[""Age"", ""A9"", ""A4"", ""A5""]",4,10,71.42857142857143,A9
+logistic_optimized,3,top_4,"[""Age"", ""A9"", ""A4"", ""A5""]",4,10,71.42857142857143,A4
+logistic_optimized,3,top_4,"[""Age"", ""A9"", ""A4"", ""A5""]",4,10,71.42857142857143,A5
+forest_optimized,3,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6"", ""A5"", ""A1""]",8,6,42.85714285714286,ethnicity
+forest_optimized,3,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6"", ""A5"", ""A1""]",8,6,42.85714285714286,A7
+forest_optimized,3,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6"", ""A5"", ""A1""]",8,6,42.85714285714286,Age
+forest_optimized,3,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6"", ""A5"", ""A1""]",8,6,42.85714285714286,A9
+forest_optimized,3,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6"", ""A5"", ""A1""]",8,6,42.85714285714286,A4
+forest_optimized,3,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6"", ""A5"", ""A1""]",8,6,42.85714285714286,A6
+forest_optimized,3,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6"", ""A5"", ""A1""]",8,6,42.85714285714286,A5
+forest_optimized,3,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6"", ""A5"", ""A1""]",8,6,42.85714285714286,A1
+forest_optimized,3,top_6,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6""]",6,8,57.14285714285714,ethnicity
+forest_optimized,3,top_6,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6""]",6,8,57.14285714285714,A7
+forest_optimized,3,top_6,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6""]",6,8,57.14285714285714,Age
+forest_optimized,3,top_6,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6""]",6,8,57.14285714285714,A9
+forest_optimized,3,top_6,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6""]",6,8,57.14285714285714,A4
+forest_optimized,3,top_6,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6""]",6,8,57.14285714285714,A6
+forest_optimized,3,top_4,"[""ethnicity"", ""A7"", ""Age"", ""A9""]",4,10,71.42857142857143,ethnicity
+forest_optimized,3,top_4,"[""ethnicity"", ""A7"", ""Age"", ""A9""]",4,10,71.42857142857143,A7
+forest_optimized,3,top_4,"[""ethnicity"", ""A7"", ""Age"", ""A9""]",4,10,71.42857142857143,Age
+forest_optimized,3,top_4,"[""ethnicity"", ""A7"", ""Age"", ""A9""]",4,10,71.42857142857143,A9
+logistic_optimized,4,top_8,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2"", ""A5"", ""A8""]",8,6,42.85714285714286,A9
+logistic_optimized,4,top_8,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2"", ""A5"", ""A8""]",8,6,42.85714285714286,Age
+logistic_optimized,4,top_8,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2"", ""A5"", ""A8""]",8,6,42.85714285714286,A6
+logistic_optimized,4,top_8,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2"", ""A5"", ""A8""]",8,6,42.85714285714286,A7
+logistic_optimized,4,top_8,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2"", ""A5"", ""A8""]",8,6,42.85714285714286,A4
+logistic_optimized,4,top_8,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2"", ""A5"", ""A8""]",8,6,42.85714285714286,A2
+logistic_optimized,4,top_8,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2"", ""A5"", ""A8""]",8,6,42.85714285714286,A5
+logistic_optimized,4,top_8,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2"", ""A5"", ""A8""]",8,6,42.85714285714286,A8
+logistic_optimized,4,top_6,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2""]",6,8,57.14285714285714,A9
+logistic_optimized,4,top_6,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2""]",6,8,57.14285714285714,Age
+logistic_optimized,4,top_6,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2""]",6,8,57.14285714285714,A6
+logistic_optimized,4,top_6,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2""]",6,8,57.14285714285714,A7
+logistic_optimized,4,top_6,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2""]",6,8,57.14285714285714,A4
+logistic_optimized,4,top_6,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2""]",6,8,57.14285714285714,A2
+logistic_optimized,4,top_4,"[""A9"", ""Age"", ""A6"", ""A7""]",4,10,71.42857142857143,A9
+logistic_optimized,4,top_4,"[""A9"", ""Age"", ""A6"", ""A7""]",4,10,71.42857142857143,Age
+logistic_optimized,4,top_4,"[""A9"", ""Age"", ""A6"", ""A7""]",4,10,71.42857142857143,A6
+logistic_optimized,4,top_4,"[""A9"", ""Age"", ""A6"", ""A7""]",4,10,71.42857142857143,A7
+forest_optimized,4,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6"", ""A5"", ""A8""]",8,6,42.85714285714286,ethnicity
+forest_optimized,4,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6"", ""A5"", ""A8""]",8,6,42.85714285714286,Age
+forest_optimized,4,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6"", ""A5"", ""A8""]",8,6,42.85714285714286,A7
+forest_optimized,4,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6"", ""A5"", ""A8""]",8,6,42.85714285714286,A9
+forest_optimized,4,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6"", ""A5"", ""A8""]",8,6,42.85714285714286,A4
+forest_optimized,4,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6"", ""A5"", ""A8""]",8,6,42.85714285714286,A6
+forest_optimized,4,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6"", ""A5"", ""A8""]",8,6,42.85714285714286,A5
+forest_optimized,4,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6"", ""A5"", ""A8""]",8,6,42.85714285714286,A8
+forest_optimized,4,top_6,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6""]",6,8,57.14285714285714,ethnicity
+forest_optimized,4,top_6,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6""]",6,8,57.14285714285714,Age
+forest_optimized,4,top_6,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6""]",6,8,57.14285714285714,A7
+forest_optimized,4,top_6,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6""]",6,8,57.14285714285714,A9
+forest_optimized,4,top_6,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6""]",6,8,57.14285714285714,A4
+forest_optimized,4,top_6,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6""]",6,8,57.14285714285714,A6
+forest_optimized,4,top_4,"[""ethnicity"", ""Age"", ""A7"", ""A9""]",4,10,71.42857142857143,ethnicity
+forest_optimized,4,top_4,"[""ethnicity"", ""Age"", ""A7"", ""A9""]",4,10,71.42857142857143,Age
+forest_optimized,4,top_4,"[""ethnicity"", ""Age"", ""A7"", ""A9""]",4,10,71.42857142857143,A7
+forest_optimized,4,top_4,"[""ethnicity"", ""Age"", ""A7"", ""A9""]",4,10,71.42857142857143,A9
+logistic_optimized,5,top_8,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7"", ""A1"", ""A5""]",8,6,42.85714285714286,Age
+logistic_optimized,5,top_8,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7"", ""A1"", ""A5""]",8,6,42.85714285714286,A4
+logistic_optimized,5,top_8,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7"", ""A1"", ""A5""]",8,6,42.85714285714286,A9
+logistic_optimized,5,top_8,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7"", ""A1"", ""A5""]",8,6,42.85714285714286,A2
+logistic_optimized,5,top_8,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7"", ""A1"", ""A5""]",8,6,42.85714285714286,A8
+logistic_optimized,5,top_8,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7"", ""A1"", ""A5""]",8,6,42.85714285714286,A7
+logistic_optimized,5,top_8,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7"", ""A1"", ""A5""]",8,6,42.85714285714286,A1
+logistic_optimized,5,top_8,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7"", ""A1"", ""A5""]",8,6,42.85714285714286,A5
+logistic_optimized,5,top_6,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7""]",6,8,57.14285714285714,Age
+logistic_optimized,5,top_6,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7""]",6,8,57.14285714285714,A4
+logistic_optimized,5,top_6,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7""]",6,8,57.14285714285714,A9
+logistic_optimized,5,top_6,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7""]",6,8,57.14285714285714,A2
+logistic_optimized,5,top_6,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7""]",6,8,57.14285714285714,A8
+logistic_optimized,5,top_6,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7""]",6,8,57.14285714285714,A7
+logistic_optimized,5,top_4,"[""Age"", ""A4"", ""A9"", ""A2""]",4,10,71.42857142857143,Age
+logistic_optimized,5,top_4,"[""Age"", ""A4"", ""A9"", ""A2""]",4,10,71.42857142857143,A4
+logistic_optimized,5,top_4,"[""Age"", ""A4"", ""A9"", ""A2""]",4,10,71.42857142857143,A9
+logistic_optimized,5,top_4,"[""Age"", ""A4"", ""A9"", ""A2""]",4,10,71.42857142857143,A2
+forest_optimized,5,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4"", ""A6"", ""A10""]",8,6,42.85714285714286,ethnicity
+forest_optimized,5,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4"", ""A6"", ""A10""]",8,6,42.85714285714286,A7
+forest_optimized,5,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4"", ""A6"", ""A10""]",8,6,42.85714285714286,Age
+forest_optimized,5,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4"", ""A6"", ""A10""]",8,6,42.85714285714286,A9
+forest_optimized,5,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4"", ""A6"", ""A10""]",8,6,42.85714285714286,A1
+forest_optimized,5,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4"", ""A6"", ""A10""]",8,6,42.85714285714286,A4
+forest_optimized,5,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4"", ""A6"", ""A10""]",8,6,42.85714285714286,A6
+forest_optimized,5,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4"", ""A6"", ""A10""]",8,6,42.85714285714286,A10
+forest_optimized,5,top_6,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4""]",6,8,57.14285714285714,ethnicity
+forest_optimized,5,top_6,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4""]",6,8,57.14285714285714,A7
+forest_optimized,5,top_6,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4""]",6,8,57.14285714285714,Age
+forest_optimized,5,top_6,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4""]",6,8,57.14285714285714,A9
+forest_optimized,5,top_6,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4""]",6,8,57.14285714285714,A1
+forest_optimized,5,top_6,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4""]",6,8,57.14285714285714,A4
+forest_optimized,5,top_4,"[""ethnicity"", ""A7"", ""Age"", ""A9""]",4,10,71.42857142857143,ethnicity
+forest_optimized,5,top_4,"[""ethnicity"", ""A7"", ""Age"", ""A9""]",4,10,71.42857142857143,A7
+forest_optimized,5,top_4,"[""ethnicity"", ""A7"", ""Age"", ""A9""]",4,10,71.42857142857143,Age
+forest_optimized,5,top_4,"[""ethnicity"", ""A7"", ""Age"", ""A9""]",4,10,71.42857142857143,A9

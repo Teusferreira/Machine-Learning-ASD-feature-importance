@@ -1,0 +1,32 @@
+{
+  "versions": {
+    "python": "3.12.4",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "n_development": 3254,
+  "folds": 5,
+  "seed": 42,
+  "permutation_repeats": 30,
+  "h3_f1_loss_limit": 0.02,
+  "hyperparameters": {
+    "logistic_optimized": {
+      "classifier__C": 0.01,
+      "classifier__class_weight": "balanced"
+    },
+    "forest_optimized": {
+      "classifier__class_weight": "balanced",
+      "classifier__max_depth": 20,
+      "classifier__min_samples_leaf": 1,
+      "classifier__n_estimators": 200
+    }
+  },
+  "probability_atol": 1e-10,
+  "probability_rtol": 1e-08,
+  "metric_atol": 1e-10,
+  "internal_fits": 10,
+  "outer_fits": 190,
+  "total_run_seconds": 123.07053399999859
+}

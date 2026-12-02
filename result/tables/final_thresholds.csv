@@ -1,0 +1,6 @@
+approach,age_group,threshold
+score_fixed,all,7
+score_tuned,all,4
+age_threshold,adolescent,4
+age_threshold,adult,7
+age_threshold,child,4

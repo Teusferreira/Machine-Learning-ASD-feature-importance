@@ -1,0 +1,83 @@
+{
+  "final_model": "forest_optimized",
+  "attributes": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "Age",
+    "gender",
+    "ethnicity",
+    "jaundice"
+  ],
+  "seed": 42,
+  "hyperparameters": {
+    "logistic_optimized": {
+      "classifier__C": 0.01,
+      "classifier__class_weight": "balanced"
+    },
+    "forest_optimized": {
+      "classifier__class_weight": "balanced",
+      "classifier__max_depth": 20,
+      "classifier__min_samples_leaf": 1,
+      "classifier__n_estimators": 200
+    }
+  },
+  "fixed_score_threshold": 7,
+  "approaches": [
+    "dummy",
+    "score_fixed",
+    "score_tuned",
+    "age_threshold",
+    "logistic_optimized",
+    "forest_optimized"
+  ],
+  "exploratory_comparator": "age_threshold",
+  "thresholds": [
+    {
+      "approach": "score_fixed",
+      "age_group": "all",
+      "threshold": 7
+    },
+    {
+      "approach": "score_tuned",
+      "age_group": "all",
+      "threshold": 4
+    },
+    {
+      "approach": "age_threshold",
+      "age_group": "adolescent",
+      "threshold": 4
+    },
+    {
+      "approach": "age_threshold",
+      "age_group": "adult",
+      "threshold": 7
+    },
+    {
+      "approach": "age_threshold",
+      "age_group": "child",
+      "threshold": 4
+    }
+  ],
+  "n_development": 3254,
+  "n_test": 814,
+  "n_development_groups": 2372,
+  "n_test_groups": 578,
+  "n_shared_groups": 0,
+  "versions": {
+    "python": "3.12.4",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "load_seconds": 0.033549800000400865,
+  "fit_and_prediction_seconds": 0.8021484000000783
+}

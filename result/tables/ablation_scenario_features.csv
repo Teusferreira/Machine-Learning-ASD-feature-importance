@@ -1,0 +1,201 @@
+approach,fold,scenario,attributes,n_features,n_removed,pct_removed
+logistic_optimized,1,all_14,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",14,0,0.0
+logistic_optimized,1,without_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,1,questions_only,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10""]",10,4,28.57142857142857
+logistic_optimized,1,top_8,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8"", ""A1"", ""A4""]",8,6,42.85714285714286
+logistic_optimized,1,top_6,"[""A9"", ""Age"", ""A2"", ""A7"", ""A5"", ""A8""]",6,8,57.14285714285714
+logistic_optimized,1,top_4,"[""A9"", ""Age"", ""A2"", ""A7""]",4,10,71.42857142857143
+logistic_optimized,1,drop_A1,"[""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,1,drop_A2,"[""A1"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,1,drop_A3,"[""A1"", ""A2"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,1,drop_A4,"[""A1"", ""A2"", ""A3"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,1,drop_A5,"[""A1"", ""A2"", ""A3"", ""A4"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,1,drop_A6,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,1,drop_A7,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,1,drop_A8,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,1,drop_A9,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,1,drop_A10,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,1,drop_Age,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,1,drop_gender,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,1,drop_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,1,drop_jaundice,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity""]",13,1,7.14285714285714
+forest_optimized,1,all_14,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",14,0,0.0
+forest_optimized,1,without_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,1,questions_only,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10""]",10,4,28.57142857142857
+forest_optimized,1,top_8,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity"", ""A2"", ""A4""]",8,6,42.85714285714286
+forest_optimized,1,top_6,"[""gender"", ""A7"", ""A9"", ""Age"", ""A1"", ""ethnicity""]",6,8,57.14285714285714
+forest_optimized,1,top_4,"[""gender"", ""A7"", ""A9"", ""Age""]",4,10,71.42857142857143
+forest_optimized,1,drop_A1,"[""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,1,drop_A2,"[""A1"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,1,drop_A3,"[""A1"", ""A2"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,1,drop_A4,"[""A1"", ""A2"", ""A3"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,1,drop_A5,"[""A1"", ""A2"", ""A3"", ""A4"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,1,drop_A6,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,1,drop_A7,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,1,drop_A8,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,1,drop_A9,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,1,drop_A10,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,1,drop_Age,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,1,drop_gender,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,1,drop_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,1,drop_jaundice,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity""]",13,1,7.14285714285714
+logistic_optimized,2,all_14,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",14,0,0.0
+logistic_optimized,2,without_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,2,questions_only,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10""]",10,4,28.57142857142857
+logistic_optimized,2,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A7""]",8,6,42.85714285714286
+logistic_optimized,2,top_6,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6""]",6,8,57.14285714285714
+logistic_optimized,2,top_4,"[""Age"", ""A9"", ""A4"", ""A5""]",4,10,71.42857142857143
+logistic_optimized,2,drop_A1,"[""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,2,drop_A2,"[""A1"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,2,drop_A3,"[""A1"", ""A2"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,2,drop_A4,"[""A1"", ""A2"", ""A3"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,2,drop_A5,"[""A1"", ""A2"", ""A3"", ""A4"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,2,drop_A6,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,2,drop_A7,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,2,drop_A8,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,2,drop_A9,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,2,drop_A10,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,2,drop_Age,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,2,drop_gender,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,2,drop_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,2,drop_jaundice,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity""]",13,1,7.14285714285714
+forest_optimized,2,all_14,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",14,0,0.0
+forest_optimized,2,without_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,2,questions_only,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10""]",10,4,28.57142857142857
+forest_optimized,2,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5"", ""A1"", ""A2""]",8,6,42.85714285714286
+forest_optimized,2,top_6,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A5""]",6,8,57.14285714285714
+forest_optimized,2,top_4,"[""ethnicity"", ""Age"", ""A7"", ""A9""]",4,10,71.42857142857143
+forest_optimized,2,drop_A1,"[""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,2,drop_A2,"[""A1"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,2,drop_A3,"[""A1"", ""A2"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,2,drop_A4,"[""A1"", ""A2"", ""A3"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,2,drop_A5,"[""A1"", ""A2"", ""A3"", ""A4"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,2,drop_A6,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,2,drop_A7,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,2,drop_A8,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,2,drop_A9,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,2,drop_A10,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,2,drop_Age,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,2,drop_gender,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,2,drop_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,2,drop_jaundice,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity""]",13,1,7.14285714285714
+logistic_optimized,3,all_14,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",14,0,0.0
+logistic_optimized,3,without_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,3,questions_only,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10""]",10,4,28.57142857142857
+logistic_optimized,3,top_8,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6"", ""A8"", ""A3""]",8,6,42.85714285714286
+logistic_optimized,3,top_6,"[""Age"", ""A9"", ""A4"", ""A5"", ""A2"", ""A6""]",6,8,57.14285714285714
+logistic_optimized,3,top_4,"[""Age"", ""A9"", ""A4"", ""A5""]",4,10,71.42857142857143
+logistic_optimized,3,drop_A1,"[""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,3,drop_A2,"[""A1"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,3,drop_A3,"[""A1"", ""A2"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,3,drop_A4,"[""A1"", ""A2"", ""A3"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,3,drop_A5,"[""A1"", ""A2"", ""A3"", ""A4"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,3,drop_A6,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,3,drop_A7,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,3,drop_A8,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,3,drop_A9,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,3,drop_A10,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,3,drop_Age,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,3,drop_gender,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,3,drop_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,3,drop_jaundice,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity""]",13,1,7.14285714285714
+forest_optimized,3,all_14,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",14,0,0.0
+forest_optimized,3,without_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,3,questions_only,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10""]",10,4,28.57142857142857
+forest_optimized,3,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6"", ""A5"", ""A1""]",8,6,42.85714285714286
+forest_optimized,3,top_6,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A4"", ""A6""]",6,8,57.14285714285714
+forest_optimized,3,top_4,"[""ethnicity"", ""A7"", ""Age"", ""A9""]",4,10,71.42857142857143
+forest_optimized,3,drop_A1,"[""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,3,drop_A2,"[""A1"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,3,drop_A3,"[""A1"", ""A2"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,3,drop_A4,"[""A1"", ""A2"", ""A3"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,3,drop_A5,"[""A1"", ""A2"", ""A3"", ""A4"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,3,drop_A6,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,3,drop_A7,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,3,drop_A8,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,3,drop_A9,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,3,drop_A10,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,3,drop_Age,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,3,drop_gender,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,3,drop_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,3,drop_jaundice,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity""]",13,1,7.14285714285714
+logistic_optimized,4,all_14,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",14,0,0.0
+logistic_optimized,4,without_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,4,questions_only,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10""]",10,4,28.57142857142857
+logistic_optimized,4,top_8,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2"", ""A5"", ""A8""]",8,6,42.85714285714286
+logistic_optimized,4,top_6,"[""A9"", ""Age"", ""A6"", ""A7"", ""A4"", ""A2""]",6,8,57.14285714285714
+logistic_optimized,4,top_4,"[""A9"", ""Age"", ""A6"", ""A7""]",4,10,71.42857142857143
+logistic_optimized,4,drop_A1,"[""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,4,drop_A2,"[""A1"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,4,drop_A3,"[""A1"", ""A2"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,4,drop_A4,"[""A1"", ""A2"", ""A3"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,4,drop_A5,"[""A1"", ""A2"", ""A3"", ""A4"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,4,drop_A6,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,4,drop_A7,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,4,drop_A8,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,4,drop_A9,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,4,drop_A10,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,4,drop_Age,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,4,drop_gender,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,4,drop_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,4,drop_jaundice,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity""]",13,1,7.14285714285714
+forest_optimized,4,all_14,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",14,0,0.0
+forest_optimized,4,without_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,4,questions_only,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10""]",10,4,28.57142857142857
+forest_optimized,4,top_8,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6"", ""A5"", ""A8""]",8,6,42.85714285714286
+forest_optimized,4,top_6,"[""ethnicity"", ""Age"", ""A7"", ""A9"", ""A4"", ""A6""]",6,8,57.14285714285714
+forest_optimized,4,top_4,"[""ethnicity"", ""Age"", ""A7"", ""A9""]",4,10,71.42857142857143
+forest_optimized,4,drop_A1,"[""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,4,drop_A2,"[""A1"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,4,drop_A3,"[""A1"", ""A2"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,4,drop_A4,"[""A1"", ""A2"", ""A3"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,4,drop_A5,"[""A1"", ""A2"", ""A3"", ""A4"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,4,drop_A6,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,4,drop_A7,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,4,drop_A8,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,4,drop_A9,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,4,drop_A10,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,4,drop_Age,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,4,drop_gender,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,4,drop_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,4,drop_jaundice,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity""]",13,1,7.14285714285714
+logistic_optimized,5,all_14,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",14,0,0.0
+logistic_optimized,5,without_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,5,questions_only,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10""]",10,4,28.57142857142857
+logistic_optimized,5,top_8,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7"", ""A1"", ""A5""]",8,6,42.85714285714286
+logistic_optimized,5,top_6,"[""Age"", ""A4"", ""A9"", ""A2"", ""A8"", ""A7""]",6,8,57.14285714285714
+logistic_optimized,5,top_4,"[""Age"", ""A4"", ""A9"", ""A2""]",4,10,71.42857142857143
+logistic_optimized,5,drop_A1,"[""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,5,drop_A2,"[""A1"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,5,drop_A3,"[""A1"", ""A2"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,5,drop_A4,"[""A1"", ""A2"", ""A3"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,5,drop_A5,"[""A1"", ""A2"", ""A3"", ""A4"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,5,drop_A6,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,5,drop_A7,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,5,drop_A8,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,5,drop_A9,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,5,drop_A10,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,5,drop_Age,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,5,drop_gender,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,5,drop_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+logistic_optimized,5,drop_jaundice,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity""]",13,1,7.14285714285714
+forest_optimized,5,all_14,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",14,0,0.0
+forest_optimized,5,without_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,5,questions_only,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10""]",10,4,28.57142857142857
+forest_optimized,5,top_8,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4"", ""A6"", ""A10""]",8,6,42.85714285714286
+forest_optimized,5,top_6,"[""ethnicity"", ""A7"", ""Age"", ""A9"", ""A1"", ""A4""]",6,8,57.14285714285714
+forest_optimized,5,top_4,"[""ethnicity"", ""A7"", ""Age"", ""A9""]",4,10,71.42857142857143
+forest_optimized,5,drop_A1,"[""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,5,drop_A2,"[""A1"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,5,drop_A3,"[""A1"", ""A2"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,5,drop_A4,"[""A1"", ""A2"", ""A3"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,5,drop_A5,"[""A1"", ""A2"", ""A3"", ""A4"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,5,drop_A6,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,5,drop_A7,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,5,drop_A8,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,5,drop_A9,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A10"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,5,drop_A10,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""Age"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,5,drop_Age,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""gender"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,5,drop_gender,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""ethnicity"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,5,drop_ethnicity,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""jaundice""]",13,1,7.14285714285714
+forest_optimized,5,drop_jaundice,"[""A1"", ""A2"", ""A3"", ""A4"", ""A5"", ""A6"", ""A7"", ""A8"", ""A9"", ""A10"", ""Age"", ""gender"", ""ethnicity""]",13,1,7.14285714285714

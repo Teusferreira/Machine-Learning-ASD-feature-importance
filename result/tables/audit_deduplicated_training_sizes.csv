@@ -1,0 +1,11 @@
+approach,fold,n_train
+logistic_optimized,1,1900
+logistic_optimized,2,1898
+logistic_optimized,3,1905
+logistic_optimized,4,1916
+logistic_optimized,5,1909
+forest_optimized,1,1900
+forest_optimized,2,1898
+forest_optimized,3,1905
+forest_optimized,4,1916
+forest_optimized,5,1909

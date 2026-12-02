@@ -1,17 +1,18 @@
 {
+  "hash_convention": "sha256-crlf-to-lf",
   "record_id_rule": "Índice de base zero na ordem de consolidação dos arquivos.",
   "sources": [
     {
       "file": "Child_ASD_Combined.csv",
-      "sha256": "46b24a7754b629f98bbc6e4051f7cf75bc07a2218126adf0af78e7ee50fa0fe8"
+      "sha256": "dd6db08b84b86264bd12f012f609d5ea14bf8cc533635815a2eee0adfb73ebd2"
     },
     {
       "file": "Adolescent_ASD_Combined.csv",
-      "sha256": "729b3f44da0e964a6563c1c22010f1825db87331523dde156b132c57e8d3e804"
+      "sha256": "3a6c58c42ed4f14f11f683899b3d1eaf151d9524efdb7c98e4e1c7e42b4e2f23"
     },
     {
       "file": "Adult_ASD_Combined.csv",
-      "sha256": "667e1e3e01cb672e4e985b0bce13e19a80de3a9af839b75e6654655836da61e9"
+      "sha256": "2ba7e2edd4a9bccf198ba745d3ec56b9672047c69666e0fafa71a6d7f321b75b"
     }
   ],
   "group_columns": [
