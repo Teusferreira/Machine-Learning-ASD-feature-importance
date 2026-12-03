@@ -1,5 +1,9 @@
 # ASD Screening — Feature Importance
 
+**[Acesse a aplicação no Streamlit Community Cloud](https://triagem-tea-ia.streamlit.app/)** — disponível no navegador, sem instalação local.
+
+Segundo relato da equipe, outros usuários testaram com sucesso, em máquinas distintas, tanto a aplicação publicada quanto a execução local a partir do repositório no GitHub.
+
 Trabalho final de Aprendizado de Máquina sobre a classificação do rótulo de triagem `ASD_label` e a importância dos atributos. O [protocolo experimental](docs/protocolo_experimental.md) define quatro hipóteses.
 
 - **H1** — Os modelos supervisionados superam o baseline em F1 de `YES`.
@@ -45,20 +49,20 @@ As classes **SIM** e **NÃO** correspondem, respectivamente, aos rótulos origin
    .\.venv\Scripts\python.exe -m pip check
    ~~~
 
-3. Confira os [três artefatos aprovados](#artefatos-locais) nos caminhos abaixo. O par do modelo habilita a classificação. O SHAP também usa o manifesto, seus metadados e os três CSVs de origem.
+3. Confira os [três artefatos aprovados](#artefatos-da-aplicação) nos caminhos abaixo. O par do modelo habilita a classificação. O SHAP também usa o manifesto, seus metadados e os três CSVs de origem.
 
    - `models/random_forest_pipeline.joblib`
    - `models/model_metadata.json`
    - `data/processed/experimental_partitions.csv`
 
-   Esses três arquivos foram preparados para revisão local. Eles ainda não estão disponíveis no GitHub. Enquanto as autorizações estiverem pendentes, use uma cópia aprovada à qual já tenha acesso autorizado ou a demonstração local da equipe.
+   Os três artefatos já estão versionados nesses caminhos no GitHub. Baixar ou clonar a versão da entrega fornece os arquivos necessários à aplicação completa, sem ZIP complementar. Confira os SHA-256 aprovados na seção de artefatos.
 4. Inicie a aplicação e abra o endereço local exibido pelo Streamlit.
 
    ~~~powershell
    .\.venv\Scripts\python.exe -B -m streamlit run app/main.py --server.address 127.0.0.1
    ~~~
 
-Na estrutura de entrega proposta, os três artefatos virão nesses caminhos na própria cópia do GitHub, sem ZIP complementar, se a [redistribuição for autorizada](#redistribuição-e-publicação). O manifesto também pode ser regenerado pelo notebook 02. A execução com o par aprovado dispensa treinamento e avaliação experimental.
+A execução com os artefatos versionados dispensa treinamento e avaliação experimental. As [pendências de redistribuição](#redistribuição-e-publicação) continuam registradas.
 
 | Componente | Responsabilidade |
 |---|---|
@@ -136,11 +140,11 @@ Na raiz do projeto, com o par de artefatos aprovado disponível em `models/`, in
 
 O ponto de entrada original continua disponível. Para usá-lo, substitua `app/main.py` por `app.py` no comando da sua plataforma. Ambos executam a mesma implementação.
 
-Obtenha `Child_ASD_Combined.csv`, `Adolescent_ASD_Combined.csv` e `Adult_ASD_Combined.csv` da fonte indicada e coloque-os em `data/raw/`. Preserve essa ordem de consolidação e confira os hashes em [experimental_partitions_metadata.json](data/processed/experimental_partitions_metadata.json). Os hashes textuais normalizam CRLF para LF.
+Os três CSVs versionados ficam em `data/raw/`. Se precisar recuperá-los de uma fonte autorizada, confira os hashes em [experimental_partitions_metadata.json](data/processed/experimental_partitions_metadata.json). A ordem de consolidação é `Child_ASD_Combined.csv`, `Adolescent_ASD_Combined.csv` e `Adult_ASD_Combined.csv`. Os hashes textuais normalizam CRLF para LF.
 
 ## Reprodução dos experimentos
 
-Use o kernel Python da `.venv` e abra os notebooks a partir da raiz ou de `notebooks/`. Trabalhe em uma cópia separada, com destinos de exportação livres. Os notebooks 07, 08 e 09 recusam sobrescrever saídas existentes, inclusive saídas presentes em uma cópia baixada do GitHub. Preserve as referências aprovadas na cópia oficial. A reprodução integral dos experimentos em ambiente limpo permanece pendente.
+A reprodução integral deve ocorrer em **uma cópia separada do projeto**, com o ambiente do lock e o kernel Python dessa cópia. Abra os notebooks a partir da raiz ou de `notebooks/`. Mantenha a cópia de entrega como referência dos resultados aprovados. A reprodução integral dos experimentos em ambiente limpo permanece pendente.
 
 | Ordem | Notebook | Entradas e saídas principais |
 |---|---|---|
@@ -155,11 +159,33 @@ Use o kernel Python da `.venv` e abra os notebooks a partir da raiz ou de `noteb
 | 09 | [Avaliação final](notebooks/09_final_evaluation.ipynb) | Usa manifesto, referências de 03, 04 e 06 e a configuração congelada no protocolo. Gera métricas e previsões no teste reservado. |
 | 10 | [Persistência](notebooks/10_model_persistence.ipynb) | Ajusta o pipeline congelado no desenvolvimento e usa as 814 previsões do RF em 09 para conferir o recarregamento. |
 
-### Artefatos locais
+### Regeneração dos 18 resultados ignorados
+
+Com os três CSVs de origem e o manifesto verificados, execute **03 → 04 → 06 → 07 → 08 → 09** para regenerar os arquivos abaixo em `result/tables/`. Para a reprodução integral, siga a sequência 01 a 10 da tabela anterior. O 01 gera a exploração, o 02 verifica ou gera as partições, o 05 gera as comparações de rankings e o 10 reproduz a persistência. Esses quatro notebooks não geram arquivos da lista de 18.
+
+| Notebook | Entradas a preservar na cópia | Arquivos regenerados |
+|---|---|---|
+| 03 | CSVs originais, manifesto e seus metadados. | `training_oof_predictions.csv` |
+| 04 | CSVs, manifesto e `training_best_hyperparameters.json` do 03. | `feature_importance_shap_individual.csv` |
+| 06 | CSVs, manifesto, hiperparâmetros e predições OOF do 03. | `audit_age_baseline_predictions.csv`, `audit_hamming_metrics.csv`, `audit_nearest_profiles.csv`, `audit_reproduction_predictions.csv`, `audit_zero_scores_by_ethnicity.csv`, `audit_zero_scores_joint.csv` |
+| 07 | CSVs, manifesto, hiperparâmetros e predições OOF do 03, além dos agregados `audit_feature_sets_*` do 06. | `audit_reduced_profiles_grouped_assignments.csv`, `audit_reduced_profiles_official_overlap_by_record.csv`, `audit_reduced_profiles_predictions.csv` |
+| 08 | CSVs, manifesto, hiperparâmetros e predições OOF do 03. | `ablation_internal_assignments.csv`, `ablation_oof_predictions.csv` |
+| 09 | CSVs, manifesto e seus metadados, hiperparâmetros e métricas de validação do 03, metadados de importância do 04 e agregados do comparador etário do 06. | `final_model_errors_by_age_and_sum.csv`, `final_model_score_summary.csv`, `final_model_scores_by_age_and_outcome.csv`, `final_roc_points.csv`, `final_test_predictions.csv` |
+
+**Proteções de saída.** Na cópia de reprodução, mova para fora dos diretórios de exportação as saídas anteriores indicadas abaixo. Preserve as entradas de cada etapa e os resultados recém-gerados de que as etapas seguintes precisam. Os notebooks 03, 04 e 06 podem regravar suas próprias saídas na cópia de reprodução.
+
+- **02.** Mantém manifesto e metadados existentes quando o conteúdo coincide. Se divergir, confira dados, versões e ordem das fontes antes de continuar.
+- **07.** Recusa exportar se algum destino já existir. Separe as saídas `audit_reduced_profiles_*` de `result/tables/`. Preserve as entradas `audit_feature_sets_*` do 06.
+- **08 e 09.** Interrompem se houver arquivos com prefixo `ablation_` ou `final_`, respectivamente, em `result/tables/` ou `result/figures/`. Separe as saídas do prefixo correspondente antes de iniciar cada notebook.
+- **10.** Recusa o ajuste se qualquer um dos dois destinos do modelo já existir. Se for reproduzir a persistência, separe o par presente em `models/` da cópia de reprodução. Preserve o par aprovado da entrega e as predições do 09 usadas para conferência.
+
+Compare as saídas regeneradas com as referências aprovadas. A existência do código de geração permite repetir o procedimento. A identidade dos 18 arquivos regenerados em um ambiente limpo ainda precisa ser verificada.
+
+### Artefatos da aplicação
 
 O notebook 02 pode gerar `data/processed/experimental_partitions.csv` quando ausente. Antes de seguir para o 03, confirme que o SHA-256 normalizado do manifesto é `fac2ea8f5e06c89d0f162883716e95ab9eac92624d8f07886eb5839f175db3f3`. Se o hash divergir, interrompa a reprodução e confira a versão dos dados, a ordem das fontes e o ambiente.
 
-O 03 gera `training_oof_predictions.csv`. O 04 gera as explicações SHAP individuais, o 06 e o 07 geram as saídas detalhadas das auditorias, e o 08 gera as alocações e previsões da ablação. As previsões de teste, os pontos ROC e os resumos granulares do modelo final são gerados pelo 09. O 10 gera `models/random_forest_pipeline.joblib` e `models/model_metadata.json`. Esses artefatos são mantidos localmente. Consulte o protocolo antes de executar a avaliação no teste reservado. Carregue o Joblib somente de origem confiável, com hash verificado e ambiente compatível.
+O manifesto, `models/random_forest_pipeline.joblib` e `models/model_metadata.json` estão versionados. Consulte o protocolo antes de executar a avaliação no teste reservado. Carregue o Joblib somente de origem confiável, com hash verificado e ambiente compatível.
 
 **Recuperação.** Restaure o par aprovado de uma cópia local confiável e não altere seus bytes. Calcule o SHA-256 de ambos sobre os bytes originais, inclusive do JSON. Essa verificação é distinta da normalização de fim de linha usada pelos artefatos textuais experimentais. A aplicação rejeita pares divergentes antes de desserializar o Joblib.
 
@@ -176,7 +202,57 @@ Na auditoria de reprodutibilidade, o manifesto regenerado foi idêntico byte a b
 
 ## Testes
 
-Para executar a bateria completa a partir da raiz:
+### Executar os 65 testes disponíveis no download
+
+Na raiz do projeto, com as dependências instaladas, execute no PowerShell:
+
+~~~powershell
+@'
+import unittest
+
+prefix = "test_export_regression.ExportRegressionTests."
+excluded = {prefix + name for name in (
+    "test_training_oof_metrics_and_fold_means",
+    "test_final_metrics_and_confusion_matrices_from_existing_predictions",
+    "test_final_roc_and_overlap",
+    "test_final_error_counts_by_age_and_sum",
+    "test_ablation_metrics_and_paired_deltas",
+)}
+
+def iter_tests(suite):
+    for item in suite:
+        if isinstance(item, unittest.TestSuite):
+            yield from iter_tests(item)
+        else:
+            yield item
+
+loader = unittest.TestLoader()
+tests = list(iter_tests(loader.discover("tests")))
+if loader.errors:
+    raise SystemExit("\n".join(loader.errors))
+ids = {test.id() for test in tests}
+if len(tests) != 70 or len(ids) != 70 or not excluded <= ids:
+    raise SystemExit("Unexpected test discovery result.")
+
+selected = unittest.TestSuite(test for test in tests if test.id() not in excluded)
+result = unittest.TextTestRunner(verbosity=2).run(selected)
+raise SystemExit(0 if result.wasSuccessful() else 1)
+'@ | .\.venv\Scripts\python.exe -B -W always -
+~~~
+
+As cinco exclusões são métodos de `test_export_regression.ExportRegressionTests`. A tabela mostra as referências não versionadas exigidas por cada método, todas em `result/tables/`.
+
+| Regressão excluída | Arquivos exigidos |
+|---|---|
+| `test_training_oof_metrics_and_fold_means` | `training_oof_predictions.csv` |
+| `test_final_metrics_and_confusion_matrices_from_existing_predictions` | `final_test_predictions.csv` |
+| `test_final_roc_and_overlap` | `final_test_predictions.csv`, `final_roc_points.csv` |
+| `test_final_error_counts_by_age_and_sum` | `final_test_predictions.csv`, `final_model_errors_by_age_and_sum.csv` |
+| `test_ablation_metrics_and_paired_deltas` | `ablation_oof_predictions.csv` |
+
+### Executar os 70 testes no ambiente completo
+
+Disponibilize as cinco referências distintas da tabela em `result/tables/`, com acesso autorizado ou por regeneração na cópia de reprodução. Execute a suíte a partir da raiz dessa cópia:
 
 ~~~powershell
 .\.venv\Scripts\python.exe -B -W always -m unittest discover -s tests -v
@@ -188,23 +264,15 @@ No Linux:
 .venv/bin/python -B -W always -m unittest discover -s tests -v
 ~~~
 
-Os testes sintéticos cobrem pré-processamento, métricas, seleção de atributos e tratamento de falhas. A suíte completa também exige acesso ao par aprovado e ao manifesto, além dos seguintes arquivos em `result/tables/`:
+Os testes sintéticos cobrem pré-processamento, métricas, seleção de atributos e tratamento de falhas. A aplicação dispensa as cinco referências experimentais da tabela. Para rodar apenas os testes de interface com recursos simulados, acrescente `-p test_app_interface.py` ao comando de descoberta.
 
-- `training_oof_predictions.csv`
-- `ablation_oof_predictions.csv`
-- `final_test_predictions.csv`
-- `final_model_errors_by_age_and_sum.csv`
-- `final_roc_points.csv`
-
-Essas referências permanecem locais. A execução da aplicação dispensa esses CSVs. Para rodar apenas os testes de interface com recursos simulados, acrescente `-p test_app_interface.py` ao comando de descoberta.
-
-Após a reordenação das etnias e a tradução das classes, a suíte completa no Windows registrou **70 testes aprovados em 17,493 s**, com **zero falhas, erros ou testes ignorados** e código de saída `0`. Foram registrados nove avisos `missing ScriptRunContext` do Streamlit e um `ResourceWarning` de limpeza implícita de diretório temporário. Os três SHA-256 aprovados permaneceram iguais após a suíte. A validação adicional via AppTest confirmou que, nos seis envios sintéticos, as probabilidades, o valor de referência e as 14 contribuições SHAP permaneceram exatamente iguais aos da interface anterior.
+Após a reordenação das etnias e a tradução das classes, a suíte no **ambiente completo em Windows**, com as referências locais disponíveis, registrou **70 testes aprovados em 17,493 s**, com **zero falhas, erros ou testes ignorados** e código de saída `0`. Foram registrados nove avisos `missing ScriptRunContext` do Streamlit e um `ResourceWarning` de limpeza implícita de diretório temporário. Os três SHA-256 aprovados permaneceram iguais após a suíte. A validação adicional via AppTest confirmou que, nos seis envios sintéticos, as probabilidades, o valor de referência e as 14 contribuições SHAP permaneceram exatamente iguais aos da interface anterior.
 
 ## Limitações e situação atual
 
 A origem operacional do rótulo e a equivalência das perguntas entre faixas permanecem incertas. Possível circularidade dos rótulos, atalhos demográficos, composição da amostra e perfis repetidos limitam a interpretação e a generalização. A EDA examinou a base completa antes do particionamento, e os hiperparâmetros foram escolhidos nas mesmas dobras de desenvolvimento usadas para a comparação OOF. O desempenho se refere à classificação do rótulo de triagem e não estabelece validade diagnóstica clínica.
 
-Os ajustes da aplicação e a validação em Windows limpo foram concluídos. A distribuição direta pelo GitHub continua condicionada à revisão dos direitos dos materiais. O [registro de progresso](docs/progresso.md) documenta as atividades do projeto.
+Os ajustes da aplicação e a validação em Windows limpo foram concluídos. Os artefatos da aplicação estão versionados, e as pendências sobre direitos dos materiais continuam em revisão. O [registro de progresso](docs/progresso.md) documenta as atividades do projeto.
 
 ## Redistribuição e publicação
 
@@ -216,10 +284,12 @@ Os ajustes da aplicação e a validação em Windows limpo foram concluídos. A 
 
 | Material | Situação da entrega |
 |---|---|
-| Dataset V3 | A procedência e as condições de redistribuição ainda precisam ser confirmadas. Os três CSVs de `data/raw/` já são rastreados. A revisão anterior à publicação deve abranger esses arquivos, as saídas salvas dos notebooks e o histórico do Git. |
-| Joblib e JSON aprovados | Preparados apenas para revisão local. A autorização de redistribuição de ambos permanece pendente. Se autorizada, a entrega direta pelo GitHub deverá preservar os bytes e os hashes aprovados. |
-| Manifesto experimental | Preparado apenas para revisão local. A autorização de redistribuição permanece pendente. O notebook 02 pode regenerá-lo a partir dos CSVs verificados. |
+| Dataset V3 | A procedência e as condições de redistribuição ainda precisam ser confirmadas. Os três CSVs de `data/raw/` já são rastreados. A revisão deve abranger esses arquivos, as saídas salvas dos notebooks e o histórico do Git. |
+| Joblib e JSON aprovados | Estão versionados no GitHub. A autorização de redistribuição de ambos permanece pendente. Confira os bytes e os hashes aprovados ao recuperar o par. |
+| Manifesto experimental | Está versionado no GitHub. A autorização de redistribuição permanece pendente. O notebook 02 pode regenerá-lo a partir dos CSVs verificados. |
 | Outros resultados experimentais | Os 18 arquivos de previsões, alocações, explicações e agregados granulares continuam ignorados. |
 | Adaptações do AQ-10 | A autorização para publicar o código com os enunciados e outros materiais que os reproduzam continua pendente. |
 
-A disponibilidade pública de uma fonte não estabelece autorização para redistribuir a V3, o modelo, o manifesto ou as adaptações. A preferência pelo GitHub indica o canal previsto de entrega.
+As 18 exclusões preservam duas classes de resultados. Os **11 arquivos individualizados** contêm `record_id`, que permite associar partições, predições, escores ou explicações à linha correspondente do dataset. Os **sete arquivos agregados** não têm essa chave. Alguns ainda revelam contagens de grupos pequenos ou escores exatos, e os demais permanecem excluídos por precaução. Esses resultados podem ser regenerados conforme o [roteiro experimental](#regeneração-dos-18-resultados-ignorados).
+
+A disponibilidade pública de uma fonte ou dos arquivos neste repositório não estabelece autorização para redistribuir a V3, o modelo, o manifesto ou as adaptações.
