@@ -34,20 +34,21 @@ _ARTIFACT_FILES = ("random_forest_pipeline.joblib", "model_metadata.json")
 _BACKGROUND_SIZE = 100
 _ATTRIBUTE_LABELS = {"Age": "Idade", "gender": "Gênero", "ethnicity": "Etnia", "jaundice": "Icterícia"}
 _GENDER_LABELS = {"f": "Feminino", "m": "Masculino"}
+_CLASS_LABELS = {"YES": "SIM", "NO": "NÃO"}
 _ETHNICITY_LABELS = {
-    "asian": "Asiática",
-    "black": "Negra",
-    "hispanic": "Hispânica",
     "latino": "Latina",
+    "white european": "Branca europeia",
+    "black": "Negra",
+    "asian": "Asiática",
+    "hispanic": "Hispânica",
+    "south asian": "Do Sul da Ásia",
     "middle eastern": "Do Oriente Médio",
     "mixed": "Mista",
-    "native indian": "Native Indian",
-    "others": "Outra",
-    "pasifika": "Pasifika",
-    "south asian": "Do Sul da Ásia",
     "turkish": "Turca",
+    "pasifika": "Pasifika",
+    "native indian": "Native Indian",
     "unknown": "Desconhecida",
-    "white european": "Branca europeia",
+    "others": "Outra",
 }
 _JAUNDICE_LABELS = {"yes": "Sim", "no": "Não"}
 _QUESTIONNAIRE_MODE = "Questionário AQ-10"
@@ -152,6 +153,7 @@ def _render_form(
     """Recolha os dados gerais e as respostas da versão ou do modo experimental."""
     form_key = version.key if version else "experimental"
     prefix = _form_field_prefix(version)
+    ethnicity_options = tuple(value for value in _ETHNICITY_LABELS if value in model.ethnicity_values)
     with st.form(f"screening_form_{form_key}", enter_to_submit=False):
         st.subheader("Dados gerais")
         left, right = st.columns(2)
@@ -161,7 +163,7 @@ def _render_form(
                 format_func=_GENDER_LABELS.__getitem__, key=f"{prefix}gender",
             )
             ethnicity = st.selectbox(
-                "Etnia", model.ethnicity_values, index=None, placeholder="Selecione a etnia",
+                "Etnia", ethnicity_options, index=None, placeholder="Selecione a etnia",
                 format_func=_ETHNICITY_LABELS.__getitem__, key=f"{prefix}ethnicity",
             )
         with right:
@@ -216,12 +218,12 @@ def _render_result(result: ScreeningPrediction) -> None:
     """Mostre a classe e as duas probabilidades do envio concluído."""
     st.subheader("Resultado do formulário enviado")
     st.caption("Alterações nos campos só entram no cálculo após um novo envio.")
-    st.metric("Classe prevista", result.predicted_class)
+    st.metric("Classe prevista", _CLASS_LABELS[result.predicted_class])
     for label, probability in (("YES", result.probability_yes), ("NO", result.probability_no)):
         percentage = f"{probability:.2%}".replace(".", ",")
-        st.progress(probability, text=f"Probabilidade estimada de {label} · {percentage}")
+        st.progress(probability, text=f"Probabilidade estimada de {_CLASS_LABELS[label]} · {percentage}")
     st.caption(
-        "As probabilidades estimam os rótulos YES e NO do dataset. "
+        "As probabilidades estimam as classes SIM e NÃO. "
         "Elas não são probabilidades clínicas calibradas de autismo."
     )
 
@@ -230,7 +232,7 @@ def _render_shap_chart(explanation: IndividualExplanation) -> None:
     """Mostre as contribuições em pontos percentuais com uma paleta própria."""
     import altair as alt
 
-    down, up = "Diminui P(YES)", "Aumenta P(YES)"
+    down, up = "Diminui P(SIM)", "Aumenta P(SIM)"
     text_color = "#172033"
     line_color = "#526177"
     rows = []
@@ -289,12 +291,12 @@ def _render_shap_chart(explanation: IndividualExplanation) -> None:
     )
     st.altair_chart(
         chart, width="stretch", theme=None,
-        alt="Contribuições SHAP em pontos percentuais, ordenadas por magnitude absoluta.",
+        alt="Contribuições SHAP para P(SIM), em pontos percentuais, ordenadas por magnitude absoluta.",
     )
 
 
 def _render_probability_reconstruction(explanation: IndividualExplanation) -> None:
-    """Mostre como a referência e as contribuições reconstroem P(YES)."""
+    """Mostre como a referência e as contribuições reconstroem P(SIM)."""
     contributions = tuple(item.value for item in explanation.contributions)
     positive = fsum(value for value in contributions if value > 0)
     negative = fsum(value for value in contributions if value < 0)
@@ -307,10 +309,10 @@ def _render_probability_reconstruction(explanation: IndividualExplanation) -> No
     predicted_text = f"{explanation.probability_yes:.4%}".replace(".", ",")
 
     st.markdown(
-        "**Reconstrução de P(YES)**\n\n"
+        "**Reconstrução de P(SIM)**\n\n"
         f"{reference_text} (referência) + ({positive_text} p.p.) (positivas) "
         f"+ ({negative_text} p.p.) (negativas) = **{reconstructed_text}**. "
-        f"O pipeline estimou **{predicted_text}**."
+        f"O modelo estimou **{predicted_text}**."
     )
     st.caption(
         "As contribuições são variações em pontos percentuais em relação à referência e não precisam somar 100%. "
@@ -335,7 +337,7 @@ def _render_explanation(
                 "Probabilidade de referência", f"{explanation.base_value:.2%}".replace(".", ","),
             )
             predicted.metric(
-                "Probabilidade estimada de YES", f"{explanation.probability_yes:.2%}".replace(".", ","),
+                "Probabilidade estimada de SIM", f"{explanation.probability_yes:.2%}".replace(".", ","),
             )
             _render_shap_chart(explanation)
             _render_probability_reconstruction(explanation)
@@ -347,9 +349,9 @@ def _render_explanation(
         return None
 
     st.caption(
-        f"O valor de referência é determinado pelo background do SHAP, com {_BACKGROUND_SIZE} "
+        f"O SHAP usa uma amostra de referência de {_BACKGROUND_SIZE} "
         f"registros exclusivamente do conjunto de desenvolvimento (random_state={RANDOM_STATE}). "
-        "Contribuições positivas aumentam a probabilidade estimada de YES e negativas a diminuem."
+        "Contribuições positivas aumentam a probabilidade estimada de SIM e negativas a diminuem."
     )
     st.caption(
         "As contribuições das variáveis transformadas foram somadas por atributo para exibir "
@@ -383,8 +385,9 @@ def _render_model_info() -> None:
             "Esta demonstração tem finalidade exclusivamente acadêmica. Ela ilustra o uso "
             "de um modelo **Random Forest** de classificação supervisionada, treinado no "
             "conjunto de desenvolvimento do **ASD Screening V3**.\n\n"
-            "Os rótulos YES e NO correspondem à triagem registrada no dataset. A origem "
-            "desses rótulos e a equivalência dos itens entre faixas etárias ainda precisam "
+            "As classes SIM e NÃO correspondem, respectivamente, aos rótulos originais YES e NO do dataset. "
+            "O resultado representa uma classificação experimental de triagem, não um diagnóstico de TEA.\n\n"
+            "A origem desses rótulos e a equivalência dos itens entre faixas etárias ainda precisam "
             "ser verificadas. As relações aprendidas pelo modelo podem refletir a composição "
             "da amostra e vieses demográficos. O modelo não passou por validação clínica "
             "externa. As probabilidades do modelo não são probabilidades clínicas calibradas "

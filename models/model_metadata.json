@@ -1,0 +1,260 @@
+{
+  "model_id": "forest_optimized",
+  "estimator": "RandomForestClassifier",
+  "pipeline_file": "random_forest_pipeline.joblib",
+  "attributes": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "Age",
+    "gender",
+    "ethnicity",
+    "jaundice"
+  ],
+  "input_schema": [
+    {
+      "name": "A1",
+      "type": "binary_integer",
+      "training_dtype": "int64",
+      "recognized_values": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "A2",
+      "type": "binary_integer",
+      "training_dtype": "int64",
+      "recognized_values": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "A3",
+      "type": "binary_integer",
+      "training_dtype": "int64",
+      "recognized_values": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "A4",
+      "type": "binary_integer",
+      "training_dtype": "int64",
+      "recognized_values": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "A5",
+      "type": "binary_integer",
+      "training_dtype": "int64",
+      "recognized_values": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "A6",
+      "type": "binary_integer",
+      "training_dtype": "int64",
+      "recognized_values": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "A7",
+      "type": "binary_integer",
+      "training_dtype": "int64",
+      "recognized_values": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "A8",
+      "type": "binary_integer",
+      "training_dtype": "int64",
+      "recognized_values": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "A9",
+      "type": "binary_integer",
+      "training_dtype": "int64",
+      "recognized_values": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "A10",
+      "type": "binary_integer",
+      "training_dtype": "int64",
+      "recognized_values": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "Age",
+      "type": "numeric",
+      "training_dtype": "float64",
+      "recognized_values": null
+    },
+    {
+      "name": "gender",
+      "type": "categorical",
+      "training_dtype": "str",
+      "recognized_values": [
+        "f",
+        "m"
+      ]
+    },
+    {
+      "name": "ethnicity",
+      "type": "categorical",
+      "training_dtype": "str",
+      "recognized_values": [
+        "asian",
+        "black",
+        "hispanic",
+        "latino",
+        "middle eastern",
+        "mixed",
+        "native indian",
+        "others",
+        "pasifika",
+        "south asian",
+        "turkish",
+        "unknown",
+        "white european"
+      ]
+    },
+    {
+      "name": "jaundice",
+      "type": "categorical",
+      "training_dtype": "str",
+      "recognized_values": [
+        "no",
+        "yes"
+      ]
+    }
+  ],
+  "class_mapping": {
+    "NO": 0,
+    "YES": 1
+  },
+  "prediction_rule": "Pipeline.predict; classe YES extraída de classes_ em predict_proba.",
+  "category_handling": {
+    "gender": "OneHotEncoder com handle_unknown=ignore.",
+    "ethnicity": "Ausências e '?' são convertidos em 'unknown'; categorias não vistas são ignoradas.",
+    "jaundice": "Mapeamento no=0 e yes=1; demais valores são rejeitados."
+  },
+  "approved_hyperparameters": {
+    "classifier__class_weight": "balanced",
+    "classifier__max_depth": 20,
+    "classifier__min_samples_leaf": 1,
+    "classifier__n_estimators": 200
+  },
+  "estimator_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 20,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": null,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "random_state": 42,
+  "training_partition": {
+    "name": "development",
+    "n": 3254,
+    "manifest": "data/processed/experimental_partitions.csv",
+    "manifest_sha256": "fac2ea8f5e06c89d0f162883716e95ab9eac92624d8f07886eb5839f175db3f3",
+    "hash_convention": "sha256-crlf-to-lf"
+  },
+  "verification_reference": {
+    "file": "result/tables/final_test_predictions.csv",
+    "n": 814,
+    "sha256": "8f9138436a55135adcdeb57b9b0737ed1bded6ff74297ae18b0db469815c3c00",
+    "hash_convention": "sha256-crlf-to-lf"
+  },
+  "versions": {
+    "python": "3.12.4",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "sha256": "a4c2794e526959e830ec8bfe437830d713ddfb9f72d72c6f9cb50e54fd4277fc",
+  "size_bytes": 2208046,
+  "validation": {
+    "serialization_round_trip": {
+      "n": 814,
+      "class_mismatches": 0,
+      "probability_differences_exact": 0,
+      "probabilities_outside_tolerance": 0,
+      "max_abs_probability_difference": 0.0,
+      "mean_abs_probability_difference": 0.0,
+      "atol": 0,
+      "rtol": 0
+    },
+    "stage_15_reference": {
+      "n": 814,
+      "class_mismatches": 0,
+      "probability_differences_exact": 0,
+      "probabilities_outside_tolerance": 0,
+      "max_abs_probability_difference": 0.0,
+      "mean_abs_probability_difference": 0.0,
+      "atol": 1e-10,
+      "rtol": 1e-08
+    },
+    "single_row": {
+      "n": 1,
+      "class_mismatches": 0,
+      "probability_differences_exact": 0,
+      "probabilities_outside_tolerance": 0,
+      "max_abs_probability_difference": 0.0,
+      "mean_abs_probability_difference": 0.0,
+      "atol": 0,
+      "rtol": 0
+    },
+    "reference_score_ties": {
+      "n": 1,
+      "class_mismatches": 0
+    }
+  },
+  "limitations": [
+    "Uso acadêmico para classificação do rótulo de triagem do dataset.",
+    "Ausência de validação diagnóstica clínica e de avaliação externa.",
+    "Possível circularidade dos rótulos, atalhos demográficos e generalização limitada.",
+    "A equivalência das perguntas entre faixas etárias permanece por verificar."
+  ]
+}

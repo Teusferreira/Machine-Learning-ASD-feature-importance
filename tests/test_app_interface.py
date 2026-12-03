@@ -55,14 +55,22 @@ class SimulatedAppInterfaceTests(unittest.TestCase):
         self.assertNotIn("Resultado do formulário enviado", [heading.value for heading in test.subheader])
         self.assertNotIn("Explicação individual da classificação — SHAP", [heading.value for heading in test.subheader])
 
-    def assert_classification(self, test):
+    def assert_classification(self, test, predicted_class="SIM", *, yes="60,00%", no="40,00%"):
         metrics = {metric.label: metric.value for metric in test.metric}
-        self.assertEqual(metrics.get("Classe prevista"), "YES")
-        self.assertEqual(len(test.get("progress")), 2)
+        self.assertEqual(metrics.get("Classe prevista"), predicted_class)
+        self.assertEqual(
+            [bar.proto.text for bar in test.get("progress")],
+            [f"Probabilidade estimada de SIM · {yes}", f"Probabilidade estimada de NÃO · {no}"],
+        )
 
     def test_initial_state_and_under_four_questionnaire_restriction(self):
         test = self.open_app()
         self.assert_no_result(test)
+        observations = (
+            "As classes SIM e NÃO correspondem, respectivamente, aos rótulos originais YES e NO do dataset. "
+            "O resultado representa uma classificação experimental de triagem, não um diagnóstico de TEA."
+        )
+        self.assertTrue(any(observations in paragraph.value for paragraph in test.markdown))
         self.assertIsNone(test.number_input(key="screening_age").value)
         self.assertEqual(test.radio(key="screening_mode").value, "Questionário AQ-10")
         self.assertFalse(test.selectbox)
@@ -101,6 +109,11 @@ class SimulatedAppInterfaceTests(unittest.TestCase):
 
                     self.click_button(test, "Classificar")
                     self.assert_classification(test)
+                    metrics = {metric.label: metric.value for metric in test.metric}
+                    self.assertEqual(metrics["Probabilidade estimada de SIM"], "60,00%")
+                    self.assertTrue(any(
+                        "**Reconstrução de P(SIM)**" in paragraph.value for paragraph in test.markdown
+                    ))
                     self.assertEqual(self.pipeline.predict.call_count, calls_before + 1)
                     actual_frame = self.pipeline.predict.call_args.args[0]
                     self.assertEqual(actual_frame.iloc[0].to_dict(), synthetic_values(profile))
@@ -164,11 +177,13 @@ class SimulatedAppInterfaceTests(unittest.TestCase):
         self.pipeline.predict.assert_not_called()
 
     def test_classification_is_preserved_if_shap_is_unavailable(self):
+        self.pipeline.predict.return_value = [0]
+        self.pipeline.predict_proba.return_value = [[0.6, 0.4]]
         self.load_explainer.side_effect = ExplainabilityError("falha simulada")
         test = self.open_app()
         self.click_button(test, "Adulto")
         self.click_button(test, "Classificar")
-        self.assert_classification(test)
+        self.assert_classification(test, "NÃO", yes="40,00%", no="60,00%")
         self.assertEqual(len(test.metric), 1)
         self.assertTrue(any("explicação individual está indisponível" in notice.value for notice in test.warning))
         self.assertFalse(any("falha simulada" in notice.value for notice in test.warning))

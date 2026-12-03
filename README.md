@@ -29,7 +29,36 @@ Foram usadas importância por permutação, coeficientes da Regressão Logístic
 
 ## Aplicação local
 
-**ASD Screening — Machine Learning** é um protótipo acadêmico em Streamlit. A interface demonstra a classificação do rótulo de triagem `ASD_label` pelo Random Forest da etapa 16. Cada envio válido apresenta a classe `YES` ou `NO`, as duas probabilidades estimadas e, quando disponível, uma explicação individual. A probabilidade estima o rótulo do dataset. Ela não constitui uma probabilidade clínica calibrada de autismo. O protótipo não é um instrumento de diagnóstico e não substitui avaliação profissional.
+**ASD Screening — Machine Learning** é um protótipo acadêmico em Streamlit. Cada envio válido apresenta a classe **SIM** ou **NÃO**, as duas probabilidades estimadas pelo Random Forest aprovado e, quando disponível, uma explicação individual.
+
+As classes **SIM** e **NÃO** correspondem, respectivamente, aos rótulos originais `YES` e `NO` do dataset, preservados no modelo e nos resultados científicos. O resultado representa uma classificação experimental de triagem, não um diagnóstico de TEA. As probabilidades estimam o rótulo do dataset e não são probabilidades clínicas calibradas de autismo.
+
+### Instalação e execução no Windows
+
+1. Com acesso autorizado, baixe ou clone a versão da entrega no GitHub e abra o PowerShell na pasta que contém `app/` e `requirements-lock.txt`.
+2. Confirme que `py -3.12 --version` retorna **Python 3.12.4**. Crie a venv e instale as dependências fixadas.
+
+   ~~~powershell
+   py -3.12 --version
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+   .\.venv\Scripts\python.exe -m pip check
+   ~~~
+
+3. Confira os [três artefatos aprovados](#artefatos-locais) nos caminhos abaixo. O par do modelo habilita a classificação. O SHAP também usa o manifesto, seus metadados e os três CSVs de origem.
+
+   - `models/random_forest_pipeline.joblib`
+   - `models/model_metadata.json`
+   - `data/processed/experimental_partitions.csv`
+
+   Esses três arquivos foram preparados para revisão local. Eles ainda não estão disponíveis no GitHub. Enquanto as autorizações estiverem pendentes, use uma cópia aprovada à qual já tenha acesso autorizado ou a demonstração local da equipe.
+4. Inicie a aplicação e abra o endereço local exibido pelo Streamlit.
+
+   ~~~powershell
+   .\.venv\Scripts\python.exe -B -m streamlit run app/main.py --server.address 127.0.0.1
+   ~~~
+
+Na estrutura de entrega proposta, os três artefatos virão nesses caminhos na própria cópia do GitHub, sem ZIP complementar, se a [redistribuição for autorizada](#redistribuição-e-publicação). O manifesto também pode ser regenerado pelo notebook 02. A execução com o par aprovado dispensa treinamento e avaliação experimental.
 
 | Componente | Responsabilidade |
 |---|---|
@@ -60,13 +89,13 @@ As adaptações educacionais seguem a ordem e a polaridade dos instrumentos de A
 
 Os exemplos abaixo são sintéticos. Carregar um exemplo preenche o modo ativo sem executar a inferência. A classificação ocorre ao clicar em **Classificar**. **Limpar formulário** remove os campos preenchidos e os resultados do envio anterior.
 
-| Perfil | Idade, gênero, etnia, icterícia | A1–A10 | Classe | P(NO) | P(YES) |
+| Perfil | Idade, gênero, etnia, icterícia | A1–A10 | Classe | P(NÃO) | P(SIM) |
 |---|---|---|---|---:|---:|
-| Criança | `7`, `f`, `asian`, `no` | `1,0,1,0,1,0,1,0,1,0` | `YES` | 0,395 | 0,605 |
-| Adolescente | `14`, `m`, `unknown`, `yes` | `0,0,1,0,0,1,0,0,1,0` | `NO` | 0,670 | 0,330 |
-| Adulto | `32`, `m`, `white european`, `no` | `1,1,0,1,1,0,1,1,0,1` | `YES` | 0,450 | 0,550 |
+| Criança | `7`, `f`, `asian`, `no` | `1,0,1,0,1,0,1,0,1,0` | `SIM` | 0,395 | 0,605 |
+| Adolescente | `14`, `m`, `unknown`, `yes` | `0,0,1,0,0,1,0,0,1,0` | `NÃO` | 0,670 | 0,330 |
+| Adulto | `32`, `m`, `white european`, `no` | `1,1,0,1,1,0,1,1,0,1` | `SIM` | 0,450 | 0,550 |
 
-O `TreeExplainer` usa a abordagem `interventional` na escala de P(YES). A referência contém **100 registros do desenvolvimento**, selecionados sem reposição com `random_state=42` após a validação do manifesto e dos CSVs originais. Registros do teste ficam fora dessa amostra. O pré-processador ajustado transforma a referência e a entrada em 27 colunas. O módulo soma as contribuições com sinal nos 14 atributos originais, verifica a preservação da soma e confirma que referência mais contribuições reconstrói P(YES), com `rtol=1e-5` e `atol=1e-6`. O gráfico mostra contribuições assinadas em pontos percentuais. Se a explicação estiver indisponível, a classificação permanece visível.
+O `TreeExplainer` usa a abordagem `interventional` na escala de P(SIM), correspondente ao rótulo interno `YES`. A referência contém **100 registros do desenvolvimento**, selecionados sem reposição com `random_state=42` após a validação do manifesto e dos CSVs originais. Registros do teste ficam fora dessa amostra. O pré-processador ajustado transforma a referência e a entrada em 27 colunas. O módulo soma as contribuições com sinal nos 14 atributos originais, verifica a preservação da soma e confirma que referência mais contribuições reconstrói P(SIM), com `rtol=1e-5` e `atol=1e-6`. O gráfico mostra contribuições assinadas em pontos percentuais. Se a explicação estiver indisponível, a classificação permanece visível.
 
 O gráfico descreve o comportamento do modelo em relação à amostra de referência. As contribuições não identificam causas clínicas do TEA. O protótipo não persiste respostas individuais nem exporta a amostra de referência. A origem dos rótulos, a representatividade da amostra, os vieses demográficos e a generalização sem validação externa limitam o uso dos resultados.
 
@@ -76,16 +105,13 @@ Abaixo do gráfico, a interface mostra a probabilidade de referência, as somas 
 
 O ambiente de referência usa Python **3.12.4** no Windows. A aplicação e os testes correspondentes usam Streamlit **1.67.0**, Altair **6.3.0**, SHAP **0.54.1**, pandas **3.1.1**, NumPy **2.5.5**, scikit-learn **1.9.1**, SciPy **1.18.1** e Joblib **1.6.0**. Matplotlib **3.11.2** é usado no fluxo experimental. Os testes usam `unittest` da biblioteca padrão e o AppTest incluído no Streamlit. As dependências diretas estão em `requirements.txt`, e as versões do ambiente Windows em `requirements-lock.txt`.
 
-### Windows (PowerShell)
+### Validação em ambiente limpo no Windows
 
-~~~powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
-~~~
+A instalação foi validada em uma cópia isolada com uma nova `.venv` e Python 3.12.4. O pip leu o lock em UTF-16 com BOM diretamente e instalou as **127 dependências nas versões fixadas**. O `pip check` não apontou inconsistências, e os três artefatos coincidiram com os SHA-256 aprovados. A execução de `app/main.py`, os seis envios sintéticos nos dois modos e o SHAP foram validados. A inspeção visual no navegador foi aprovada nessa etapa, antes da tradução final das classes.
 
 ### Linux
 
-Os arquivos de dependências do repositório estão em UTF-16 com BOM. Para a instalação no Linux, gere uma cópia UTF-8 do lock dentro da `.venv` e exclua dessa cópia `pywinpty`, que é exclusivo do Windows. Se usar `requirements.txt` em vez do lock, converta também uma cópia para UTF-8 e considere que esse arquivo não fixa versões. A instalação e a reprodução integral em ambiente limpo ainda precisam ser verificadas.
+Os arquivos de dependências estão em UTF-16 com BOM. O procedimento abaixo gera uma cópia UTF-8 do lock e retira `pywinpty`, exclusivo do Windows. O lock Windows também não fixa `ptyprocess`, exigido pelo fluxo Jupyter em sistemas não Windows. A instalação em Linux ainda não foi validada em ambiente limpo.
 
 ~~~bash
 python3.12 -m venv .venv
@@ -97,15 +123,12 @@ portable = [line for line in lines if not line.strip().lower().startswith("pywin
 Path(".venv/requirements-linux.txt").write_text("\n".join(portable) + "\n", encoding="utf-8")
 PY
 .venv/bin/python -m pip install -r .venv/requirements-linux.txt
+.venv/bin/python -m pip check
 ~~~
 
-### Inicialização local
+### Inicialização local no Linux
 
 Na raiz do projeto, com o par de artefatos aprovado disponível em `models/`, inicie o Streamlit por `app/main.py` e abra o endereço de loopback exibido no terminal. A execução a partir da raiz aplica `.streamlit/config.toml`. Para o SHAP, também são necessários o manifesto, seus metadados e os três CSVs originais descritos abaixo. A aplicação pode classificar quando esses arquivos do SHAP estiverem indisponíveis, desde que o par do modelo esteja íntegro.
-
-~~~powershell
-.\.venv\Scripts\python.exe -B -m streamlit run app/main.py --server.address 127.0.0.1
-~~~
 
 ~~~bash
 .venv/bin/python -B -m streamlit run app/main.py --server.address 127.0.0.1
@@ -115,9 +138,9 @@ O ponto de entrada original continua disponível. Para usá-lo, substitua `app/m
 
 Obtenha `Child_ASD_Combined.csv`, `Adolescent_ASD_Combined.csv` e `Adult_ASD_Combined.csv` da fonte indicada e coloque-os em `data/raw/`. Preserve essa ordem de consolidação e confira os hashes em [experimental_partitions_metadata.json](data/processed/experimental_partitions_metadata.json). Os hashes textuais normalizam CRLF para LF.
 
-## Sequência de execução
+## Reprodução dos experimentos
 
-Use o kernel Python da `.venv` e abra os notebooks a partir da raiz ou de `notebooks/`. Para reproduzir artefatos, use uma cópia de trabalho separada dos resultados aprovados. Alguns notebooks escrevem diretamente em `result/`, enquanto outros recusam destinos ocupados. A reprodução completa em ambiente limpo ainda aguarda validação.
+Use o kernel Python da `.venv` e abra os notebooks a partir da raiz ou de `notebooks/`. Trabalhe em uma cópia separada, com destinos de exportação livres. Os notebooks 07, 08 e 09 recusam sobrescrever saídas existentes, inclusive saídas presentes em uma cópia baixada do GitHub. Preserve as referências aprovadas na cópia oficial. A reprodução integral dos experimentos em ambiente limpo permanece pendente.
 
 | Ordem | Notebook | Entradas e saídas principais |
 |---|---|---|
@@ -149,6 +172,8 @@ O 03 gera `training_oof_predictions.csv`. O 04 gera as explicações SHAP indivi
 
 Mesmo que as previsões coincidam, diferenças de ambiente ou serialização podem produzir outros hashes. Em caso de divergência, mantenha o par regenerado separado e use a cópia aprovada ou submeta o novo par a validação explícita. A reprodução integral em ambiente limpo continua pendente.
 
+Na auditoria de reprodutibilidade, o manifesto regenerado foi idêntico byte a byte ao oficial. O Random Forest ajustado apenas nos 3.254 registros de desenvolvimento reproduziu as classes e probabilidades dos 814 registros de teste na venv de referência. Os grupos das duas partições eram disjuntos. A igualdade das predições não estabelece igualdade dos bytes do modelo serializado.
+
 ## Testes
 
 Para executar a bateria completa a partir da raiz:
@@ -163,27 +188,38 @@ No Linux:
 .venv/bin/python -B -W always -m unittest discover -s tests -v
 ~~~
 
-Os testes sintéticos cobrem pré-processamento, métricas, seleção de atributos e tratamento de falhas. Por exemplo, use `-p test_preprocessing_metrics.py` ou `-p test_importance_ablation.py` acrescentado ao comando de descoberta para rodar apenas um desses módulos. A bateria completa também valida o manifesto oficial, as métricas e previsões já exportadas e o Joblib. Essas regressões dependem dos artefatos locais e das permissões de leitura do ambiente.
+Os testes sintéticos cobrem pré-processamento, métricas, seleção de atributos e tratamento de falhas. A suíte completa também exige acesso ao par aprovado e ao manifesto, além dos seguintes arquivos em `result/tables/`:
 
-Na execução aprovada no Windows foram **70 métodos aprovados em 23,576 s**, sendo 46 testes experimentais e 24 da aplicação, com **zero falhas, erros ou testes ignorados**. O AppTest emitiu nove avisos `missing ScriptRunContext` no `MainThread` e houve um `ResourceWarning` pela limpeza implícita de seu diretório temporário. O SHA-256 dos 216 arquivos conferidos permaneceu idêntico, incluindo os dois artefatos do modelo. O AppTest valida o fluxo da interface sem servidor e usa substitutos para inferência e SHAP. Os testes locais verificam os artefatos reais separadamente.
+- `training_oof_predictions.csv`
+- `ablation_oof_predictions.csv`
+- `final_test_predictions.csv`
+- `final_model_errors_by_age_and_sum.csv`
+- `final_roc_points.csv`
 
-Na validação das melhorias do SHAP, **24 testes da aplicação passaram em 5,541 s**, com zero falhas, erros ou testes ignorados. Os mesmos avisos do AppTest ocorreram. As reconstruções dos três exemplos foram conferidas com o pipeline, com erro absoluto máximo de `5,36 × 10⁻⁹` na escala de probabilidade. Os hashes do modelo e dos metadados permaneceram iguais antes e depois dessa execução. Essas verificações ocorreram **antes** da última correção do `padding`.
+Essas referências permanecem locais. A execução da aplicação dispensa esses CSVs. Para rodar apenas os testes de interface com recursos simulados, acrescente `-p test_app_interface.py` ao comando de descoberta.
 
-A validação no navegador identificou que o frontend do Streamlit tentava escrever em `padding.bottom` quando a especificação do gráfico usava o escalar `12`. A correção definiu os quatro lados como propriedades de um objeto. **Depois** da correção, foram aprovados no navegador o contraste nos temas claro e escuro e a apresentação da reconstrução. A suíte não foi reexecutada nessa etapa visual.
+Após a reordenação das etnias e a tradução das classes, a suíte completa no Windows registrou **70 testes aprovados em 17,493 s**, com **zero falhas, erros ou testes ignorados** e código de saída `0`. Foram registrados nove avisos `missing ScriptRunContext` do Streamlit e um `ResourceWarning` de limpeza implícita de diretório temporário. Os três SHA-256 aprovados permaneceram iguais após a suíte. A validação adicional via AppTest confirmou que, nos seis envios sintéticos, as probabilidades, o valor de referência e as 14 contribuições SHAP permaneceram exatamente iguais aos da interface anterior.
 
 ## Limitações e situação atual
 
 A origem operacional do rótulo e a equivalência das perguntas entre faixas permanecem incertas. Possível circularidade dos rótulos, atalhos demográficos, composição da amostra e perfis repetidos limitam a interpretação e a generalização. A EDA examinou a base completa antes do particionamento, e os hiperparâmetros foram escolhidos nas mesmas dobras de desenvolvimento usadas para a comparação OOF. O desempenho se refere à classificação do rótulo de triagem e não estabelece validade diagnóstica clínica.
 
-**17 de 18 etapas concluídas (94,4%)**. O encerramento técnico da etapa 17 foi aprovado após a validação do ponto de entrada `app/main.py`, dos dois modos e da apresentação final do SHAP. A etapa 18, de artigo, documentação e vídeo, permanece pendente. Consulte o [progresso do projeto](docs/progresso.md).
+Os ajustes da aplicação e a validação em Windows limpo foram concluídos. A distribuição direta pelo GitHub continua condicionada à revisão dos direitos dos materiais. O [registro de progresso](docs/progresso.md) documenta as atividades do projeto.
 
 ## Redistribuição e publicação
 
-| Material | Pendência |
-|---|---|
-| Dataset V3 | Confirmar a licença da versão consolidada, a procedência e as condições de redistribuição. Os três CSVs de `data/raw/` já são rastreados. A revisão para publicação deve considerar também o histórico do repositório. |
-| Modelo persistido | Confirmar a autorização de redistribuir tanto o Joblib treinado com a V3 quanto o JSON associado. Mantenha o par aprovado em `models/` apenas no ambiente local enquanto a pendência estiver aberta. |
-| Artefatos experimentais individualizados | Manter locais o manifesto por registro, as previsões OOF e de teste, as alocações, as explicações SHAP individuais, as saídas de auditoria por perfil e as cópias integrais dos notebooks. O notebook de EDA já rastreado contém saídas salvas com linhas da V3. Revise também essas saídas, o histórico e os agregados granulares antes de publicar. |
-| Adaptações dos questionários AQ-10 | A disponibilidade para pesquisa e educação sem fins lucrativos não confirma autorização de redistribuição pública. A publicação de `src/questionnaire.py` e de materiais que reproduzam os enunciados depende dessa revisão. |
+### Fontes, créditos e licenças
 
-As condições de uso informadas pelos autores podem ser consultadas nas páginas oficiais de Cambridge. Nenhuma licença foi atribuída pelo projeto a esses materiais. [AQ-10 Infantil](https://www.autismresearchcentre.com/tests/autism-spectrum-quotient-10-items-aq-10-child/) · [AQ-10 Adolescente](https://www.autismresearchcentre.com/tests/autism-spectrum-quotient-10-items-aq-10-adolescent/) · [AQ-10 Adulto](https://www.autismresearchcentre.com/tests/autism-spectrum-quotient-10-items-aq-10-adult/)
+- A fonte experimental é a V3 consolidada por Research Commons. Seu cartão atribui a V1 aos conjuntos de Fadi Thabtah no UCI Machine Learning Repository e a V2 ao conjunto suplementar da University of Arkansas. O UCI declara **CC BY 4.0** para seus conjuntos infantil, adolescente e adulto. A licença confirmada se aplica às versões do UCI. As condições da V3 consolidada e de seus derivados continuam em revisão. [Cartão da V3](https://huggingface.co/datasets/rescommons/ASD_V3_all_ages) · [UCI Infantil](https://archive.ics.uci.edu/dataset/419/autistic%2B) · [UCI Adolescente](https://archive.ics.uci.edu/dataset/420/autism%2Bscreening%2Badolescent) · [UCI Adulto](https://archive.ics.uci.edu/dataset/426/autism%2Bscreening%2Badult)
+- Os instrumentos AQ-10 são creditados a Allison, Auyeung e Baron-Cohen, do Autism Research Centre, University of Cambridge. O centro informa disponibilidade para uso sem fins lucrativos, incluindo pesquisa e educação. A autorização para publicar as adaptações em português continua pendente. [Allison et al. (2012)](https://doi.org/10.1016/j.jaac.2011.11.003) · [AQ-10 Infantil](https://www.autismresearchcentre.com/tests/autism-spectrum-quotient-10-items-aq-10-child/) · [AQ-10 Adolescente](https://www.autismresearchcentre.com/tests/autism-spectrum-quotient-10-items-aq-10-adolescent/) · [AQ-10 Adulto](https://www.autismresearchcentre.com/tests/autism-spectrum-quotient-10-items-aq-10-adult/)
+- Os metadados das versões instaladas declaram Apache-2.0 para Streamlit, MIT para SHAP e BSD-3-Clause para pandas, scikit-learn e Joblib. Essas licenças se referem aos respectivos pacotes.
+
+| Material | Situação da entrega |
+|---|---|
+| Dataset V3 | A procedência e as condições de redistribuição ainda precisam ser confirmadas. Os três CSVs de `data/raw/` já são rastreados. A revisão anterior à publicação deve abranger esses arquivos, as saídas salvas dos notebooks e o histórico do Git. |
+| Joblib e JSON aprovados | Preparados apenas para revisão local. A autorização de redistribuição de ambos permanece pendente. Se autorizada, a entrega direta pelo GitHub deverá preservar os bytes e os hashes aprovados. |
+| Manifesto experimental | Preparado apenas para revisão local. A autorização de redistribuição permanece pendente. O notebook 02 pode regenerá-lo a partir dos CSVs verificados. |
+| Outros resultados experimentais | Os 18 arquivos de previsões, alocações, explicações e agregados granulares continuam ignorados. |
+| Adaptações do AQ-10 | A autorização para publicar o código com os enunciados e outros materiais que os reproduzam continua pendente. |
+
+A disponibilidade pública de uma fonte não estabelece autorização para redistribuir a V3, o modelo, o manifesto ou as adaptações. A preferência pelo GitHub indica o canal previsto de entrega.

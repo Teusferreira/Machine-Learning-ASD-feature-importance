@@ -23,7 +23,6 @@ __pycache__/
 /.local/notebooks/
 
 # Partições, previsões e explicações por registro
-/data/processed/experimental_partitions.csv
 /result/tables/ablation_internal_assignments.csv
 /result/tables/ablation_oof_predictions.csv
 /result/tables/audit_age_baseline_predictions.csv
@@ -44,7 +43,3 @@ __pycache__/
 /result/tables/final_model_score_summary.csv
 /result/tables/final_model_scores_by_age_and_outcome.csv
 /result/tables/final_roc_points.csv
-
-# Pacote do modelo mantido localmente
-/models/random_forest_pipeline.joblib
-/models/model_metadata.json
