@@ -1,17 +1,17 @@
 # Acompanhamento do projeto — ASD Screening: Feature Importance
 
-Última atualização: 02/12/2026.
+Última atualização: 03/12/2026.
 
 ## 1. Progresso geral
 
 - Total de etapas: 18.
-- Etapas concluídas do projeto acadêmico: 16/18.
+- Etapas concluídas do projeto acadêmico: 17/18.
 - Configuração do Codex: concluída (8/8).
 - EDA: 13/13 atividades concluídas (100%).
 - Protocolo experimental: 6/6 atividades concluídas (100%).
 - Pré-processamento: 5/5 atividades concluídas (100%).
-- Progresso por quantidade de etapas: 88,9%.
-- Próxima etapa: 17 — Desenvolvimento da aplicação, aguardando autorização.
+- Progresso por quantidade de etapas: 94,4%.
+- Próxima etapa: 18 — Artigo, documentação e vídeo.
 - Prazo de entrega: 03/12/2026.
 
 O percentual representa a quantidade de etapas concluídas, não o esforço ou o tempo necessário para finalizar o projeto.
@@ -34,7 +34,7 @@ O percentual representa a quantidade de etapas concluídas, não o esforço ou o
 - [x] 14. Ablação e redução de atributos.
 - [x] 15. Seleção e avaliação final.
 - [x] 16. Persistência do modelo.
-- [ ] 17. Desenvolvimento da aplicação.
+- [x] 17. Desenvolvimento da aplicação.
 - [ ] 18. Artigo, documentação e vídeo.
 
 ## 3. Etapa 1 — Formulação do problema
@@ -342,7 +342,7 @@ Status: concluída. Resultados analisados e aprovados pelo usuário, incluindo a
 - O comportamento de `predict()` foi preservado, inclusive no empate em que a probabilidade de `YES` foi 0,5 e a classe prevista foi `NO`. A validação de uma entrada individual também obteve classe e probabilidade idênticas antes e depois do recarregamento.
 - A aplicação poderá carregar e usar diretamente o pipeline com Joblib em um ambiente compatível, sem novo treinamento ou duplicação do pré-processamento.
 - O [notebook de persistência](../notebooks/10_model_persistence.ipynb) foi executado e salvo com sua saída de validação. Nenhum erro ou aviso aparece nas saídas salvas. O tempo de execução está indisponível nos metadados.
-- A persistência do pipeline completo e a verificação de consistência após o recarregamento atendem ao item 5 do checklist oficial da professora. O progresso é de 16/18 etapas (88,9%). A etapa 17, desenvolvimento da aplicação, aguarda autorização.
+- A persistência do pipeline completo e a verificação de consistência após o recarregamento atendem ao item 5 do checklist oficial da professora. Ao concluir a etapa 16, o progresso era de 16/18 etapas (88,9%).
 
 ### Auditoria complementar das etapas 1 a 16
 
@@ -353,7 +353,23 @@ Status: concluída. A auditoria estática, os testes automatizados e as correç�
 - **Correções.** O carregador de desenvolvimento passou a validar o SHA-256 normalizado do manifesto contra o hash oficial previamente registrado. Ele rejeita manifestos alternativos estruturalmente válidos e aceita versões equivalentes em LF e CRLF. As opções depreciadas do pandas foram substituídas pela leitura padrão e por verificações explícitas de unicidade de chaves e identificadores. A leitura padrão produziu valores exatamente iguais nos cinco CSVs conferidos, preservando a precisão das probabilidades e importâncias. As métricas, rankings, correlações e demais artefatos científicos foram preservados.
 - **Rastreabilidade.** As alterações pontuais foram feitas em `src/model_evaluation.py`, `src/ranking_comparison.py`, `src/model_persistence.py`, no código de leitura do [notebook 06](../notebooks/06_model_audit.ipynb) e em dois módulos de testes. As saídas salvas do notebook foram preservadas. Nenhum modelo oficial foi retreinado, nenhuma previsão foi gerada para o teste reservado e nenhum notebook experimental foi reexecutado. Os hashes dos artefatos verificados permaneceram estáveis durante os testes, incluindo o Joblib e seus metadados.
 - **Limitações e pendências.** A bateria completa no sandbox teve 43 aprovações, um erro de leitura e dois testes ignorados por falta de acesso aos artefatos persistidos. Os três testes correspondentes passaram fora do sandbox, com a mesma conta e sem privilégios administrativos. Permanecem pendentes a conferência no ambiente definitivo da aplicação, a reprodução em ambiente limpo, a decisão sobre licença e redistribuição da V3, a documentação final e a publicação no GitHub. Permanecem as limitações metodológicas sobre a possível circularidade dos rótulos, os atalhos demográficos, a exposição prévia da base na EDA e a generalização.
-- O progresso oficial permanece em 16/18 etapas (88,9%). A etapa 17, desenvolvimento da aplicação, aguarda autorização.
+- Ao concluir a auditoria complementar das etapas 1 a 16, o progresso oficial era de 16/18 etapas (88,9%).
+
+### Etapa 17 — Desenvolvimento da aplicação
+
+Status: concluída. O usuário aprovou a implementação, a auditoria, a documentação e a validação final no navegador.
+
+- A interface em [app.py](../app.py) apresenta classificação, probabilidades e explicação individual do Random Forest da etapa 16. [A camada de inferência](../src/application.py) verifica os dois SHA-256 antes de desserializar os mesmos bytes do Joblib, valida as 14 entradas e mantém a regra nativa de `predict`, inclusive em empates.
+- [O módulo de questionários](../src/questionnaire.py) implementa adaptações educacionais dos três formulários AQ-10 de Cambridge. A aplicação apresenta versões infantil (4–11), adolescente (12–16) e adulta (17–64), além do modo experimental com entrada direta de escores de 1 a 64. De 1 a 3 anos, apenas o modo experimental está disponível, pois o instrumento subjacente a essa faixa na V3 permanece sem confirmação. A idade de 16 anos segue o ASDTests. O formulário original adolescente de Cambridge indica 12 a 15. [Formulário original](https://docs.autismresearchcentre.com/tests/AQ10-Adolescent.pdf) · [ASDTests](https://pmc.ncbi.nlm.nih.gov/articles/PMC6545188/)
+- [A explicabilidade](../src/application_explainability.py) usa TreeExplainer interventional, pré-processador ajustado e background de 100 registros do desenvolvimento, sem reposição e com `random_state=42`. A aditividade foi confirmada antes e depois da agregação dos 27 atributos transformados nos 14 originais. Os três exemplos sintéticos produziram `YES` com P(YES) = 0,605, `NO` com 0,330 e `YES` com 0,550, respectivamente. A verificação em execução confirmou resultados equivalentes entre os modos.
+- [A configuração do Streamlit](../.streamlit/config.toml) usa `toolbarMode = "viewer"` e desabilita as estatísticas de uso. Os botões de exemplo preenchem o modo ativo, e o botão de limpeza esvazia o formulário. As previsões e explicações são produzidas somente após envio válido, sem persistir entradas individuais.
+- O novo ponto de entrada [app/main.py](../app/main.py) localiza a raiz pelo próprio caminho e delega à implementação em `app.py`. O usuário validou manualmente a inicialização e os dois modos a partir desse ponto de entrada.
+- A suíte completa aprovada no Windows executou **70 métodos em 23,576 s**, com **46 testes anteriores e 24 da aplicação aprovados**, zero falhas, zero erros e zero testes ignorados. Houve nove avisos `missing ScriptRunContext` associados à inicialização do AppTest no `MainThread` e um `ResourceWarning` pela limpeza implícita do diretório temporário do AppTest. A execução não retreinou o modelo oficial. Os **216 arquivos verificados** permaneceram idênticos por SHA-256 e o estado do Git não mudou.
+- A apresentação do SHAP ganhou uma paleta fixa com fundo opaco, valores em negrito e barras azuis e vermelhas. A reconstrução abaixo do gráfico usa `math.fsum` sobre os valores originais e mostra a referência, as somas positiva e negativa e a estimativa do pipeline. Somente os valores exibidos são arredondados.
+- **Antes da correção do `padding`**, os 24 testes da aplicação passaram em **5,541 s**, sem falhas, erros ou testes ignorados. A execução registrou nove avisos `missing ScriptRunContext` e um `ResourceWarning`, sem filtragem. Para criança, adolescente e adulto, os erros absolutos de reconstrução na escala de probabilidade foram, respectivamente, `1,09 × 10⁻⁹`, `1,45 × 10⁻⁹` e `5,36 × 10⁻⁹`. Os hashes aprovados do Joblib e dos metadados coincidiram antes e depois dessa execução.
+- **Depois da correção do `padding`**, o navegador recebeu os quatro lados como propriedades de um objeto, em vez do escalar `12` incompatível com a atribuição a `padding.bottom` no frontend do Streamlit. O usuário aprovou visualmente o gráfico nos temas claro e escuro e a reconstrução matemática. A suíte não foi repetida após esse ajuste de apresentação.
+- A auditoria estática final conferiu os nove arquivos da aplicação, configuração e testes. Não foram identificados registros individuais reais incorporados, credenciais ou caminhos absolutos específicos da máquina nesses arquivos. Os três CSVs originais da V3 e um notebook de EDA com saídas salvas de registros individuais já são rastreados. A revisão para publicação precisa abranger esses arquivos e o histórico. A auditoria não reexecutou a suíte nem alterou o código, as dependências ou os artefatos.
+- O [README](../README.md) documenta comandos Windows e Linux, versões, tratamento de UTF-16 e `pywinpty`, fontes do AQ-10, restauração e regeneração do par aprovado, e pendências distintas para redistribuir a V3, o modelo, os artefatos individualizados e as adaptações do AQ-10. A reprodução integral em ambiente limpo e a publicação continuam pendentes.
 
 ## 9. Regras de atualização
 

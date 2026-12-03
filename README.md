@@ -20,20 +20,98 @@ Foram usadas importância por permutação, coeficientes da Regressão Logístic
 | Diretório | Conteúdo |
 |---|---|
 | `docs/` | Planejamento, protocolo, progresso e documentação do dataset |
+| `app/` | Ponto de entrada Streamlit da entrega |
 | `data/raw/` e `data/processed/` | CSVs de origem e arquivos de partição |
 | `src/` e `notebooks/` | Funções reutilizáveis e fluxo experimental |
 | `result/tables/` e `result/figures/` | Resultados e visualizações |
 | `models/` | Pipeline persistido e metadados locais |
 | `tests/` | Testes sintéticos e regressões sobre artefatos |
 
+## Aplicação local
+
+**ASD Screening — Machine Learning** é um protótipo acadêmico em Streamlit. A interface demonstra a classificação do rótulo de triagem `ASD_label` pelo Random Forest da etapa 16. Cada envio válido apresenta a classe `YES` ou `NO`, as duas probabilidades estimadas e, quando disponível, uma explicação individual. A probabilidade estima o rótulo do dataset. Ela não constitui uma probabilidade clínica calibrada de autismo. O protótipo não é um instrumento de diagnóstico e não substitui avaliação profissional.
+
+| Componente | Responsabilidade |
+|---|---|
+| `app/main.py` | Ponto de entrada da entrega. Localiza a raiz do projeto e executa `app.py`. |
+| `app.py` | Ponto de entrada original e implementação dos formulários, estado da sessão, exemplos sintéticos, resultados e visualizações em Altair. |
+| `src/application.py` | Verificação dos dois SHA-256 aprovados, carga em memória dos mesmos bytes verificados, validação dos 14 atributos e inferência com o pipeline completo. |
+| `src/questionnaire.py` | Enunciados, seleção por idade, validação das respostas e pontuação das três adaptações educacionais do AQ-10. |
+| `src/application_explainability.py` | Seleção do background, construção do explicador e agregação e verificação das contribuições SHAP por entrada. |
+| `.streamlit/config.toml` | Barra de ferramentas em modo `viewer` e estatísticas de uso desabilitadas. |
+| `tests/test_application.py`, `tests/test_questionnaire.py`, `tests/test_application_explainability.py`, `tests/test_app_interface.py` | Validação, AQ-10, SHAP e fluxo da interface via AppTest, com separação entre simulações e verificações de artefatos locais. |
+
+### Modos de entrada
+
+Os dois modos usam idade, gênero, etnia, histórico de icterícia e os dez escores de A1–A10. A idade aceita inteiros de 1 a 64. As opções categóricas seguem os valores reconhecidos pelo modelo. O modo **Experimental** recebe os escores `0` ou `1` diretamente em qualquer idade. Esses escores são códigos do dataset, sem correspondência universal com respostas «Sim» e «Não».
+
+No modo **Questionário AQ-10**, a idade define a versão. As opções `Concordo totalmente`, `Concordo parcialmente`, `Discordo parcialmente` e `Discordo totalmente` são convertidas em escores binários somente para alimentar o pipeline. Para cada item, a direção indicada abaixo vale `1`, inclusive na opção parcial. A direção oposta vale `0`. Respostas ausentes impedem a classificação. A soma dos escores não é usada como limiar de classificação.
+
+| Idade | Versão e respondente | Concordância vale `1` | Discordância vale `1` |
+|---|---|---|---|
+| 1–3 | Somente modo Experimental | — | — |
+| 4–11 | AQ-10 Infantil, preenchido pelo responsável | A1, A5, A7, A10 | A2, A3, A4, A6, A8, A9 |
+| 12–16 | AQ-10 Adolescente, preenchido pelo responsável | A1, A5, A8, A10 | A2, A3, A4, A6, A7, A9 |
+| 17–64 | AQ-10 Adulto, autorrelato | A1, A7, A8, A10 | A2, A3, A4, A5, A6, A9 |
+
+As adaptações educacionais seguem a ordem e a polaridade dos instrumentos de Allison, Auyeung e Baron-Cohen, do Autism Research Centre, University of Cambridge. O formulário adolescente de Cambridge indica 12 a 15 anos. O protótipo inclui 16 anos conforme a documentação do ASDTests. A correspondência entre os instrumentos e todos os registros da V3 permanece incerta. O treinamento usou os escores fornecidos pela V3, incluindo registros de 1 a 3 anos. Como o instrumento subjacente a esses registros ainda não foi confirmado, essa faixa fica restrita à entrada experimental e o protótipo não implementa Q-CHAT-10. [AQ-10 Infantil](https://docs.autismresearchcentre.com/tests/AQ10-Child.pdf) · [AQ-10 Adolescente](https://docs.autismresearchcentre.com/tests/AQ10-Adolescent.pdf) · [AQ-10 Adulto](https://docs.autismresearchcentre.com/tests/AQ10.pdf) · [Allison et al. (2012)](https://doi.org/10.1016/j.jaac.2011.11.003) · [Documentação do ASDTests](https://pmc.ncbi.nlm.nih.gov/articles/PMC6545188/)
+
+### Exemplos e explicações individuais
+
+Os exemplos abaixo são sintéticos. Carregar um exemplo preenche o modo ativo sem executar a inferência. A classificação ocorre ao clicar em **Classificar**. **Limpar formulário** remove os campos preenchidos e os resultados do envio anterior.
+
+| Perfil | Idade, gênero, etnia, icterícia | A1–A10 | Classe | P(NO) | P(YES) |
+|---|---|---|---|---:|---:|
+| Criança | `7`, `f`, `asian`, `no` | `1,0,1,0,1,0,1,0,1,0` | `YES` | 0,395 | 0,605 |
+| Adolescente | `14`, `m`, `unknown`, `yes` | `0,0,1,0,0,1,0,0,1,0` | `NO` | 0,670 | 0,330 |
+| Adulto | `32`, `m`, `white european`, `no` | `1,1,0,1,1,0,1,1,0,1` | `YES` | 0,450 | 0,550 |
+
+O `TreeExplainer` usa a abordagem `interventional` na escala de P(YES). A referência contém **100 registros do desenvolvimento**, selecionados sem reposição com `random_state=42` após a validação do manifesto e dos CSVs originais. Registros do teste ficam fora dessa amostra. O pré-processador ajustado transforma a referência e a entrada em 27 colunas. O módulo soma as contribuições com sinal nos 14 atributos originais, verifica a preservação da soma e confirma que referência mais contribuições reconstrói P(YES), com `rtol=1e-5` e `atol=1e-6`. O gráfico mostra contribuições assinadas em pontos percentuais. Se a explicação estiver indisponível, a classificação permanece visível.
+
+O gráfico descreve o comportamento do modelo em relação à amostra de referência. As contribuições não identificam causas clínicas do TEA. O protótipo não persiste respostas individuais nem exporta a amostra de referência. A origem dos rótulos, a representatividade da amostra, os vieses demográficos e a generalização sem validação externa limitam o uso dos resultados.
+
+Abaixo do gráfico, a interface mostra a probabilidade de referência, as somas positiva e negativa, a probabilidade reconstruída e a estimativa do pipeline. As somas usam `math.fsum` sobre os valores originais. As contribuições deslocam a referência em pontos percentuais e não precisam totalizar 100%. Pequenas diferenças ao somar os números exibidos podem decorrer do arredondamento de apresentação. O gráfico mantém as barras azuis e vermelhas, os valores em negrito e uma paleta fixa com fundo opaco para assegurar contraste nos dois temas.
+
 ## Ambiente e dados
 
-O ambiente de referência usa Python 3.12.4 no Windows. As dependências diretas estão em `requirements.txt` e as versões do ambiente em `requirements-lock.txt`. Na raiz, no PowerShell:
+O ambiente de referência usa Python **3.12.4** no Windows. A aplicação e os testes correspondentes usam Streamlit **1.67.0**, Altair **6.3.0**, SHAP **0.54.1**, pandas **3.1.1**, NumPy **2.5.5**, scikit-learn **1.9.1**, SciPy **1.18.1** e Joblib **1.6.0**. Matplotlib **3.11.2** é usado no fluxo experimental. Os testes usam `unittest` da biblioteca padrão e o AppTest incluído no Streamlit. As dependências diretas estão em `requirements.txt`, e as versões do ambiente Windows em `requirements-lock.txt`.
+
+### Windows (PowerShell)
 
 ~~~powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 ~~~
+
+### Linux
+
+Os arquivos de dependências do repositório estão em UTF-16 com BOM. Para a instalação no Linux, gere uma cópia UTF-8 do lock dentro da `.venv` e exclua dessa cópia `pywinpty`, que é exclusivo do Windows. Se usar `requirements.txt` em vez do lock, converta também uma cópia para UTF-8 e considere que esse arquivo não fixa versões. A instalação e a reprodução integral em ambiente limpo ainda precisam ser verificadas.
+
+~~~bash
+python3.12 -m venv .venv
+.venv/bin/python - <<'PY'
+from pathlib import Path
+
+lines = Path("requirements-lock.txt").read_text(encoding="utf-16").splitlines()
+portable = [line for line in lines if not line.strip().lower().startswith("pywinpty==")]
+Path(".venv/requirements-linux.txt").write_text("\n".join(portable) + "\n", encoding="utf-8")
+PY
+.venv/bin/python -m pip install -r .venv/requirements-linux.txt
+~~~
+
+### Inicialização local
+
+Na raiz do projeto, com o par de artefatos aprovado disponível em `models/`, inicie o Streamlit por `app/main.py` e abra o endereço de loopback exibido no terminal. A execução a partir da raiz aplica `.streamlit/config.toml`. Para o SHAP, também são necessários o manifesto, seus metadados e os três CSVs originais descritos abaixo. A aplicação pode classificar quando esses arquivos do SHAP estiverem indisponíveis, desde que o par do modelo esteja íntegro.
+
+~~~powershell
+.\.venv\Scripts\python.exe -B -m streamlit run app/main.py --server.address 127.0.0.1
+~~~
+
+~~~bash
+.venv/bin/python -B -m streamlit run app/main.py --server.address 127.0.0.1
+~~~
+
+O ponto de entrada original continua disponível. Para usá-lo, substitua `app/main.py` por `app.py` no comando da sua plataforma. Ambos executam a mesma implementação.
 
 Obtenha `Child_ASD_Combined.csv`, `Adolescent_ASD_Combined.csv` e `Adult_ASD_Combined.csv` da fonte indicada e coloque-os em `data/raw/`. Preserve essa ordem de consolidação e confira os hashes em [experimental_partitions_metadata.json](data/processed/experimental_partitions_metadata.json). Os hashes textuais normalizam CRLF para LF.
 
@@ -60,6 +138,17 @@ O notebook 02 pode gerar `data/processed/experimental_partitions.csv` quando aus
 
 O 03 gera `training_oof_predictions.csv`. O 04 gera as explicações SHAP individuais, o 06 e o 07 geram as saídas detalhadas das auditorias, e o 08 gera as alocações e previsões da ablação. As previsões de teste, os pontos ROC e os resumos granulares do modelo final são gerados pelo 09. O 10 gera `models/random_forest_pipeline.joblib` e `models/model_metadata.json`. Esses artefatos são mantidos localmente. Consulte o protocolo antes de executar a avaliação no teste reservado. Carregue o Joblib somente de origem confiável, com hash verificado e ambiente compatível.
 
+**Recuperação.** Restaure o par aprovado de uma cópia local confiável e não altere seus bytes. Calcule o SHA-256 de ambos sobre os bytes originais, inclusive do JSON. Essa verificação é distinta da normalização de fim de linha usada pelos artefatos textuais experimentais. A aplicação rejeita pares divergentes antes de desserializar o Joblib.
+
+| Arquivo em `models/` | SHA-256 aprovado |
+|---|---|
+| `random_forest_pipeline.joblib` | `a4c2794e526959e830ec8bfe437830d713ddfb9f72d72c6f9cb50e54fd4277fc` |
+| `model_metadata.json` | `74af5facbadf828085cc1cc90a69957476da9c4c5c469bace0758df0d23a95dc` |
+
+**Regeneração.** Use uma cópia de trabalho separada, com destinos livres e os CSVs conferidos. O notebook 02 gera o manifesto e seus metadados e recusa sobrescrever uma versão existente divergente. Para regenerar o par, o notebook 10 precisa do manifesto, seus metadados, dos três CSVs, de `training_best_hyperparameters.json` do 03, de `feature_importance_metadata.json` do 04 e de `final_test_predictions.csv` do 09. Se faltarem referências do 09, recupere as saídas autorizadas ou siga a sequência a partir de 03, 04 e 06, conforme o protocolo. O notebook 10 recusa destinos do modelo já ocupados. Ele ajusta a configuração congelada no desenvolvimento e compara o recarregamento com as 814 previsões de referência, sem usar o teste para ajuste. Execute a regeneração somente no fluxo experimental aprovado.
+
+Mesmo que as previsões coincidam, diferenças de ambiente ou serialização podem produzir outros hashes. Em caso de divergência, mantenha o par regenerado separado e use a cópia aprovada ou submeta o novo par a validação explícita. A reprodução integral em ambiente limpo continua pendente.
+
 ## Testes
 
 Para executar a bateria completa a partir da raiz:
@@ -68,10 +157,33 @@ Para executar a bateria completa a partir da raiz:
 .\.venv\Scripts\python.exe -B -W always -m unittest discover -s tests -v
 ~~~
 
+No Linux:
+
+~~~bash
+.venv/bin/python -B -W always -m unittest discover -s tests -v
+~~~
+
 Os testes sintéticos cobrem pré-processamento, métricas, seleção de atributos e tratamento de falhas. Por exemplo, use `-p test_preprocessing_metrics.py` ou `-p test_importance_ablation.py` acrescentado ao comando de descoberta para rodar apenas um desses módulos. A bateria completa também valida o manifesto oficial, as métricas e previsões já exportadas e o Joblib. Essas regressões dependem dos artefatos locais e das permissões de leitura do ambiente.
+
+Na execução aprovada no Windows foram **70 métodos aprovados em 23,576 s**, sendo 46 testes experimentais e 24 da aplicação, com **zero falhas, erros ou testes ignorados**. O AppTest emitiu nove avisos `missing ScriptRunContext` no `MainThread` e houve um `ResourceWarning` pela limpeza implícita de seu diretório temporário. O SHA-256 dos 216 arquivos conferidos permaneceu idêntico, incluindo os dois artefatos do modelo. O AppTest valida o fluxo da interface sem servidor e usa substitutos para inferência e SHAP. Os testes locais verificam os artefatos reais separadamente.
+
+Na validação das melhorias do SHAP, **24 testes da aplicação passaram em 5,541 s**, com zero falhas, erros ou testes ignorados. Os mesmos avisos do AppTest ocorreram. As reconstruções dos três exemplos foram conferidas com o pipeline, com erro absoluto máximo de `5,36 × 10⁻⁹` na escala de probabilidade. Os hashes do modelo e dos metadados permaneceram iguais antes e depois dessa execução. Essas verificações ocorreram **antes** da última correção do `padding`.
+
+A validação no navegador identificou que o frontend do Streamlit tentava escrever em `padding.bottom` quando a especificação do gráfico usava o escalar `12`. A correção definiu os quatro lados como propriedades de um objeto. **Depois** da correção, foram aprovados no navegador o contraste nos temas claro e escuro e a apresentação da reconstrução. A suíte não foi reexecutada nessa etapa visual.
 
 ## Limitações e situação atual
 
 A origem operacional do rótulo e a equivalência das perguntas entre faixas permanecem incertas. Possível circularidade dos rótulos, atalhos demográficos, composição da amostra e perfis repetidos limitam a interpretação e a generalização. A EDA examinou a base completa antes do particionamento, e os hiperparâmetros foram escolhidos nas mesmas dobras de desenvolvimento usadas para a comparação OOF. O desempenho se refere à classificação do rótulo de triagem e não estabelece validade diagnóstica clínica.
 
-**16 de 18 etapas concluídas (88,9%)**. A avaliação final, a persistência e a auditoria complementar foram concluídas. O desenvolvimento da aplicação, etapa 17, permanece pendente. Consulte o [progresso do projeto](docs/progresso.md).
+**17 de 18 etapas concluídas (94,4%)**. O encerramento técnico da etapa 17 foi aprovado após a validação do ponto de entrada `app/main.py`, dos dois modos e da apresentação final do SHAP. A etapa 18, de artigo, documentação e vídeo, permanece pendente. Consulte o [progresso do projeto](docs/progresso.md).
+
+## Redistribuição e publicação
+
+| Material | Pendência |
+|---|---|
+| Dataset V3 | Confirmar a licença da versão consolidada, a procedência e as condições de redistribuição. Os três CSVs de `data/raw/` já são rastreados. A revisão para publicação deve considerar também o histórico do repositório. |
+| Modelo persistido | Confirmar a autorização de redistribuir tanto o Joblib treinado com a V3 quanto o JSON associado. Mantenha o par aprovado em `models/` apenas no ambiente local enquanto a pendência estiver aberta. |
+| Artefatos experimentais individualizados | Manter locais o manifesto por registro, as previsões OOF e de teste, as alocações, as explicações SHAP individuais, as saídas de auditoria por perfil e as cópias integrais dos notebooks. O notebook de EDA já rastreado contém saídas salvas com linhas da V3. Revise também essas saídas, o histórico e os agregados granulares antes de publicar. |
+| Adaptações dos questionários AQ-10 | A disponibilidade para pesquisa e educação sem fins lucrativos não confirma autorização de redistribuição pública. A publicação de `src/questionnaire.py` e de materiais que reproduzam os enunciados depende dessa revisão. |
+
+As condições de uso informadas pelos autores podem ser consultadas nas páginas oficiais de Cambridge. Nenhuma licença foi atribuída pelo projeto a esses materiais. [AQ-10 Infantil](https://www.autismresearchcentre.com/tests/autism-spectrum-quotient-10-items-aq-10-child/) · [AQ-10 Adolescente](https://www.autismresearchcentre.com/tests/autism-spectrum-quotient-10-items-aq-10-adolescent/) · [AQ-10 Adulto](https://www.autismresearchcentre.com/tests/autism-spectrum-quotient-10-items-aq-10-adult/)

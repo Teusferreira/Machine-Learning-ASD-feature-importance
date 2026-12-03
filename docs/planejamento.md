@@ -217,6 +217,10 @@ As decisões da etapa estão no [protocolo experimental](protocolo_experimental.
 - Apresentar o resultado da classificação e a informação de confiança ou probabilidade, quando metodologicamente adequada.
 - Informar as limitações da aplicação.
 
+A implementação local usa Streamlit e o pipeline Random Forest já persistido. Os critérios desta etapa incluem validar a entrada dos 14 atributos, reproduzir os exemplos sintéticos nos dois modos e explicar P(YES) com SHAP individual. O modo questionário usa versões do AQ-10 por idade, com entrada experimental exclusiva de 1 a 3 anos. A amostra de referência do SHAP contém 100 registros do desenvolvimento, selecionados sem reposição com `random_state=42`. O [README](../README.md) especifica as versões, chaves de pontuação, fontes, comandos de execução e recuperação dos artefatos.
+
+A etapa 17 foi concluída após a aprovação da interface local, da auditoria e da documentação. `app/main.py` delega ao ponto de entrada original. A apresentação final do SHAP inclui fundo opaco com paleta fixa e reconstrução de P(YES) com `math.fsum`. Os 24 testes da aplicação passaram em 5,541 s **antes** da correção do `padding`. **Depois** de substituir o escalar por um objeto com os quatro lados, o gráfico e a reconstrução foram aprovados visualmente nos temas claro e escuro. A preparação para publicação deve revisar separadamente os direitos sobre o dataset V3, o modelo persistido, os artefatos experimentais individualizados e as adaptações do AQ-10. A reprodução integral em ambiente limpo continua pendente. Consulte o [registro de progresso](progresso.md) e as [pendências de redistribuição](../README.md#redistribuição-e-publicação).
+
 ### Etapa 18 — Artigo, documentação e vídeo
 
 - Elaborar o artigo científico conforme as orientações da disciplina.
