@@ -30,6 +30,8 @@ Usar o F1-score de `YES` como métrica principal. Como média harmônica de prec
 
 Reportar accuracy, precision, recall, specificity, AUC-ROC e matriz de confusão. Apresentar média e desvio-padrão das métricas na validação cruzada, com resultados globais e por faixa etária.
 
+Nos resultados de validação cruzada, o `std_test_score` do Grid Search usa desvio-padrão populacional (`ddof=0`, divisor 5 para cinco dobras). As tabelas comparativas de métricas usam desvio-padrão amostral (`ddof=1`, divisor 4 para cinco dobras). Por isso, os desvios-padrão podem diferir mesmo quando os cinco escores e a média são iguais. [Resumo do Grid Search](../result/tables/training_grid_summary.csv) · [Comparação de métricas](../result/tables/training_comparison.csv)
+
 ## 6. Otimização de hiperparâmetros
 
 Usar Grid Search de tamanho moderado, considerando o prazo do projeto. Selecionar configurações pelo F1-score médio na validação cruzada do desenvolvimento. Investigar `C` e `class_weight` na regressão logística e `n_estimators`, `max_depth`, `min_samples_leaf` e outros parâmetros relevantes no Random Forest. Definir os valores específicos na etapa de otimização.
@@ -66,7 +68,7 @@ Para H3, considerar pequena uma redução absoluta de até 0,02 no F1-score méd
 - **H3** — Aplicar o limite de perda absoluta de 0,02 no F1-score médio da seção 8 e avaliar recall e desempenho por faixa etária.
 - **H4** — Comparar rankings e magnitudes de importância entre faixas etárias. Usar Spearman para os rankings e considerar a variabilidade entre dobras e as limitações identificadas na EDA.
 
-As quatro hipóteses permanecem em aberto.
+Esses critérios foram definidos antes da análise. As evidências observadas estão na [síntese de resultados](#11-resultados-observados).
 
 ## 10. Avaliação final e limitações
 
@@ -83,3 +85,12 @@ A equipe aprovou como modelo final o Random Forest completo otimizado, com A1–
 A configuração fica congelada antes da avaliação no teste. O RF usa 200 árvores, profundidade máxima 20, mínimo de um registro por folha, pesos de classe balanceados, semente 42 e os demais parâmetros da configuração aprovada. O pré-processamento é o mesmo do RF otimizado, e a decisão de classe usa `predict`. O ajuste único usa os 3.254 registros de desenvolvimento. O teste de 814 registros serve exclusivamente à avaliação final. É proibido mudar a escolha, os atributos, os hiperparâmetros ou o limiar com base no teste.
 
 A escolha atende ao objetivo acadêmico de classificar os rótulos do dataset. A auditoria deixou em aberto a possível circularidade do rótulo, a influência de atalhos demográficos, o efeito da proximidade de perfis e a generalização para outras amostras. A origem operacional do rótulo e a equivalência das perguntas entre faixas permanecem incertas. O desempenho mede a reprodução do rótulo de triagem e não estabelece validade diagnóstica clínica.
+
+## 11. Resultados observados
+
+- **H1.** As quatro configurações supervisionadas superaram o `DummyClassifier` no F1 de `YES` em todas as cinco dobras de desenvolvimento. A comparação é interna, com hiperparâmetros escolhidos nas mesmas dobras. [Métricas por dobra](../result/tables/training_metrics_by_fold.csv)
+- **H2.** Entre as oito correlações globais de Spearman, cinco foram fortes e três moderadas pelos critérios descritivos do protocolo. Essas categorias descrevem a concordância observada. [Correlações globais](../result/tables/ranking_comparison_global_correlations.csv)
+- **H3.** A Regressão Logística Top‑6 usou seis dos 14 atributos e teve perda média pareada de F1 de 0,0120. Entre adultos, a perda média foi de 0,0621. Nenhum Top‑K do Random Forest ficou dentro do limite de 0,02. A evidência favorável à redução depende do modelo, do subconjunto e da faixa etária. [Diferenças globais de ablação](../result/tables/ablation_paired_delta_summary.csv) · [Diferenças por faixa etária](../result/tables/ablation_age_paired_delta_summary.csv)
+- **H4.** Adolescentes e adultos formaram o par com menor concordância agregada nas quatro combinações de modelo e técnica analisadas. A comparação entre faixas é descritiva e considera a composição da amostra, a variabilidade entre dobras e a equivalência ainda incerta das perguntas. [Correlações entre faixas](../result/tables/ranking_comparison_age_correlations.csv)
+
+Nas auditorias exploratórias, feitas apenas no desenvolvimento, a reprodução OOF coincidiu nas 6.508 classes e probabilidades dos dois modelos otimizados. O controle negativo com dez sementes obteve ROC-AUC médio próximo de 0,5. A auditoria de perfis reduzidos encontrou sobreposição em 35,06% dos registros de validação nas dobras originais. Agrupar pelo perfil reduzido eliminou a sobreposição e o ROC-AUC OOF do Random Forest com soma e quatro atributos demográficos e clínicos passou de 0,994440 para 0,991715. As novas dobras também redistribuíram os registros entre treino e validação, o que impede atribuir toda a diferença à sobreposição. [Auditoria OOF e controle negativo](../result/tables/audit_observations.json) · [Sobreposição](../result/tables/audit_reduced_profiles_official_overlap_summary.csv) · [Diferenças nas métricas](../result/tables/audit_reduced_profiles_metric_deltas.csv)

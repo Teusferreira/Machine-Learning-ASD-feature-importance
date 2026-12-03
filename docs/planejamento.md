@@ -219,7 +219,7 @@ As decisões da etapa estão no [protocolo experimental](protocolo_experimental.
 
 A implementação local usa Streamlit e o pipeline Random Forest já persistido. Os critérios desta etapa incluem validar a entrada dos 14 atributos, reproduzir os exemplos sintéticos nos dois modos e explicar P(YES) com SHAP individual. O modo questionário usa versões do AQ-10 por idade, com entrada experimental exclusiva de 1 a 3 anos. A amostra de referência do SHAP contém 100 registros do desenvolvimento, selecionados sem reposição com `random_state=42`. O [README](../README.md) especifica as versões, chaves de pontuação, fontes, comandos de execução e recuperação dos artefatos.
 
-A etapa 17 foi concluída após a aprovação da interface local, da auditoria e da documentação. `app/main.py` delega ao ponto de entrada original. A apresentação final do SHAP inclui fundo opaco com paleta fixa e reconstrução de P(YES) com `math.fsum`. Os 24 testes da aplicação passaram em 5,541 s **antes** da correção do `padding`. **Depois** de substituir o escalar por um objeto com os quatro lados, o gráfico e a reconstrução foram aprovados visualmente nos temas claro e escuro. A preparação para publicação deve revisar separadamente os direitos sobre o dataset V3, o modelo persistido, os artefatos experimentais individualizados e as adaptações do AQ-10. A reprodução integral em ambiente limpo continua pendente. Consulte o [registro de progresso](progresso.md) e as [pendências de redistribuição](../README.md#redistribuição-e-publicação).
+A etapa 17 foi concluída após a aprovação da interface local, da auditoria e da documentação. `app/main.py` delega ao ponto de entrada original. A apresentação final do SHAP inclui fundo opaco com paleta fixa e reconstrução de P(YES) com `math.fsum`. Os 24 testes da aplicação passaram em 5,541 s **antes** da correção do `padding`. **Depois** de substituir o escalar por um objeto com os quatro lados, o gráfico e a reconstrução foram aprovados visualmente nos temas claro e escuro. A preparação para publicação deve revisar separadamente os direitos sobre o dataset V3, o modelo persistido, os artefatos experimentais individualizados e as adaptações do AQ-10. A reprodução integral em ambiente limpo continua pendente. Consulte a [validação final da suíte](guia_tecnico.md#executar-os-70-testes-no-ambiente-completo) e as [pendências de redistribuição](guia_tecnico.md#redistribuição-e-publicação).
 
 ### Etapa 18 — Artigo, documentação e vídeo
 
@@ -299,6 +299,6 @@ Todas as atividades devem respeitar as orientações registradas no AGENTS.md e 
 
 Este documento registra o planejamento científico do projeto.
 
-O acompanhamento das atividades realizadas, resultados verificados e pendências será mantido separadamente em `docs/progresso.md`.
+As conclusões científicas da entrega estão no [protocolo experimental](protocolo_experimental.md#11-resultados-observados). As instruções de reprodução, as verificações da aplicação e as pendências de redistribuição estão no [guia técnico](guia_tecnico.md).
 
 Nenhuma alteração metodológica deverá ser realizada sem aprovação da equipe.
