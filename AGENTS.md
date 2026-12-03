@@ -2,7 +2,7 @@
 
 ## 1. Contexto do projeto
 
-Este é um trabalho acadêmico da disciplina de Aprendizado de Máquina.
+Este é um trabalho acadêmico da disciplina de Inteligência Artificial.
 
 O objetivo é avaliar o desempenho de modelos supervisionados de classificação aplicados à triagem do Transtorno do Espectro Autista, investigando a influência dos atributos no resultado do teste.
 

@@ -1,6 +1,6 @@
 # ASD Screening — Feature Importance
 
-Trabalho final da disciplina de Aprendizado de Máquina. Neste projeto, investigamos o uso de modelos supervisionados para classificar registros de triagem do Transtorno do Espectro Autista (TEA) e entender quais atributos mais influenciam as predições.
+Trabalho final da disciplina de Inteligência Artificial. Neste projeto, investigamos o uso de modelos supervisionados para classificar registros de triagem do Transtorno do Espectro Autista (TEA) e entender quais atributos mais influenciam as predições.
 
 **[Acessar a aplicação online, sem instalação local](https://triagem-tea-ia.streamlit.app/)** · [Protocolo experimental](docs/protocolo_experimental.md) · [Guia técnico](docs/guia_tecnico.md)
 
